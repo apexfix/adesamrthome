@@ -504,7 +504,7 @@ export const localProducts = [
     slug: "lockin-x9-smart-lock",
     sku: "LOCKIN-X9",
     short_description:
-      "Reliable Lockin multi-access smart lock with fingerprint, PIN, app, NFC card, Bluetooth key, backup key and Adelaide installation by ADE Smart Home.",
+      "Reliable Lockin multi-access smart lock with fingerprint, PIN, app, NFC card, Bluetooth key and backup key. A$699 includes standard Adelaide installation by ADE Smart Home.",
     description: `
       <h2>Reliable Everyday Smart Lock</h2>
       <p>The Lockin X9 is a practical smart lock for Adelaide homes, rentals and small projects that need secure keyless entry without moving into a large camera lock. It gives families and guests multiple access methods while keeping a clean front-door look.</p>
@@ -542,9 +542,9 @@ export const localProducts = [
       { id: 5, name: "Adelaide Installation", slug: "adelaide-installation" },
     ],
     prices: {
-      price: "59900",
-      regular_price: "59900",
-      sale_price: "59900",
+      price: "69900",
+      regular_price: "69900",
+      sale_price: "69900",
       currency_code: "AUD",
       currency_symbol: "$",
       currency_minor_unit: 2,

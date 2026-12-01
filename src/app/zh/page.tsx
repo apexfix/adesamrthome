@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 const packages = [
-  { name: "Lockin X9", price: 599, note: "入门款：指纹、密码、App、NFC 卡都能开，性价比最高", href: "/products/lockin-x9-smart-lock" },
+  { name: "Lockin X9", price: 699, note: "入门款：指纹、密码、App、NFC 卡都能开，性价比最高", href: "/products/lockin-x9-smart-lock" },
   { name: "Lockin OLA Slim", price: 899, note: "窄款机身，适合门边比较窄的门（单买锁 $559）", href: "/products/lockin-ola-slim-smart-lock" },
   { name: "Lockin Veno Pro", price: 999, note: "掌静脉 + 指纹，带 2K 可视门铃和本地存储", href: "/products/lockin-veno-pro-smart-lock" },
   { name: "Lockin S6 Max", price: 1199, note: "带摄像头，3D 人脸识别，站门口就开", href: "/products/lockin-s6-max-smart-lock" },

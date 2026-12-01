@@ -14,7 +14,7 @@ const slides: HeroSlide[] = [
   },
   {
     id: "x9", title: "Lockin X9",
-    description: "A$599 with standard installation.",
+    description: "A$699 with standard installation.",
     href: "/products/lockin-x9-smart-lock",
     src: "/img/hero/lockin-x9-composition-v1.webp",
     alt: "Lockin X9 black smart lock front and rear product composition",
