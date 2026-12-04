@@ -7,8 +7,7 @@ import { businessInfo } from "@/lib/seoData";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 
-export function MobileContactBar({ lang = "en" }: { lang?: "en" | "zh" }) {
-  const zh = lang === "zh";
+export function MobileContactBar() {
   const pathname = usePathname();
   const [visiblePrimaryPath, setVisiblePrimaryPath] = useState<string | null>(null);
   const dockRef = useRef<HTMLElement>(null);
@@ -71,7 +70,7 @@ export function MobileContactBar({ lang = "en" }: { lang?: "en" | "zh" }) {
   if (pathname === "/contact") return null;
   const isMixedProductsPage = pathname === "/products" || pathname === "/" || pathname.startsWith("/contact");
   const smsHref = `sms:${businessInfo.phoneInternational}?body=${encodeURIComponent(
-    zh ? "你好，我想咨询智能锁安装。" : isMixedProductsPage
+    isMixedProductsPage
       ? "Hi ADE Smart Home, I would like a product quote."
       : "Hi ADE Smart Home, I would like a smart lock quote.",
   )}`;
@@ -96,21 +95,21 @@ export function MobileContactBar({ lang = "en" }: { lang?: "en" | "zh" }) {
   return (
     <>
       <div className="mobile-contact-spacer h-24 bg-zinc-950 md:hidden" aria-hidden="true" />
-      <nav ref={dockRef} aria-label={zh ? "快速联系" : "Quick contact"} data-primary-visible={visiblePrimaryPath === pathname} data-form-active={formActive}
+      <nav ref={dockRef} aria-label="Quick contact" data-primary-visible={visiblePrimaryPath === pathname} data-form-active={formActive}
         className="liquid-glass mobile-contact-dock fixed z-[70] grid items-center rounded-lg border md:hidden">
         <a
           href={smsHref}
           onClick={onSmsClick}
-          aria-label={zh ? `发短信 ${businessInfo.phoneDisplay}` : `Text ${businessInfo.phoneDisplay}`}
+          aria-label={`Text ${businessInfo.phoneDisplay}`}
           className="flex min-h-12 items-center justify-center gap-2 rounded-md text-sm font-bold text-white"
         >
           <MessageSquareText className="h-4 w-4 text-[#c5a47e]" aria-hidden="true" />
-          <span>{zh ? "发短信" : "Text us"}</span>
+          <span>Text us</span>
         </a>{" "}
         <Link
-          href={zh ? "#lianxi" : pathname === "/" ? "#quote" : "/contact#quote"}
+          href={pathname === "/" ? "#quote" : "/contact#quote"}
           onClick={onQuoteFormClick}
-          aria-label={zh ? "免费报价" : isMixedProductsPage ? "Get a quote" : "Get a quote with door photos"}
+          aria-label={isMixedProductsPage ? "Get a quote" : "Get a quote with door photos"}
           className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#d9b98f] px-2 text-sm font-bold text-black"
         >
           <span className="flex shrink-0" aria-hidden="true">{isMixedProductsPage ? (
@@ -118,16 +117,16 @@ export function MobileContactBar({ lang = "en" }: { lang?: "en" | "zh" }) {
           ) : (
             <Camera className="h-4 w-4" />
           )}</span>{" "}
-          <span>{zh ? "免费报价" : "Get a quote"}</span>
+          <span>Get a quote</span>
         </Link>{" "}
         <a
           href={mailHref}
           onClick={onMailClick}
-          title={zh ? "发邮件" : "Email your enquiry"}
+          title="Email your enquiry"
           className="glass-control flex h-11 w-11 items-center justify-center rounded-md border text-white"
         >
           <Mail className="h-5 w-5" aria-hidden="true" />
-          <span className="sr-only">{zh ? "发邮件" : "Email us"}</span>
+          <span className="sr-only">Email us</span>
         </a>
       </nav>
     </>

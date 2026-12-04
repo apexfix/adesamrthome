@@ -3,47 +3,30 @@ import {
   BUSINESS_ABN,
   BUSINESS_HOURS,
   SERVICE_AREA_LABEL,
-  SERVICE_AREA_LABEL_ZH,
   WARRANTY_SUMMARY,
-  WARRANTY_SUMMARY_ZH,
   businessInfo,
   mailHref,
   smsHref,
 } from "@/lib/seoData";
 
-type Lang = "en" | "zh";
-
 const copy = {
-  en: {
-    sms: "Text / SMS",
-    email: "Email",
-    area: "Service area",
-    areaValue: `${SERVICE_AREA_LABEL}, South Australia`,
-    hours: "Hours",
-    hoursValue: BUSINESS_HOURS.label,
-    warranty: "Warranty",
-    warrantyValue: WARRANTY_SUMMARY,
-    smsBody: "Hi ADE Smart Home, I would like a smart lock quote.",
-  },
-  zh: {
-    sms: "发短信",
-    email: "邮箱",
-    area: "服务范围",
-    areaValue: SERVICE_AREA_LABEL_ZH,
-    hours: "营业时间",
-    hoursValue: BUSINESS_HOURS.labelZh,
-    warranty: "保修",
-    warrantyValue: WARRANTY_SUMMARY_ZH,
-    smsBody: "你好，我想咨询智能锁安装。",
-  },
+  sms: "Text / SMS",
+  email: "Email",
+  area: "Service area",
+  areaValue: `${SERVICE_AREA_LABEL}, South Australia`,
+  hours: "Hours",
+  hoursValue: BUSINESS_HOURS.label,
+  warranty: "Warranty",
+  warrantyValue: WARRANTY_SUMMARY,
+  smsBody: "Hi ADE Smart Home, I would like a smart lock quote.",
 };
 
 /**
  * SMS, email, service area, hours, warranty and ABN in one list.
- * Values come from seoData so the footer, contact page and Chinese page never drift apart.
+ * Values come from seoData so the footer and contact page stay in sync.
  */
-export function BusinessDetails({ lang = "en", className = "" }: { lang?: Lang; className?: string }) {
-  const t = copy[lang];
+export function BusinessDetails({ className = "" }: { className?: string }) {
+  const t = copy;
   const row = "flex min-h-11 items-start gap-3 py-1";
   const icon = "mt-0.5 h-5 w-5 shrink-0 text-[#c5a47e]";
   const label = "block font-semibold text-zinc-200";

@@ -43,9 +43,8 @@ function FooterLinks({ links }: { links: string[][] }) {
   );
 }
 
-export function Footer({ lang = "en" }: { lang?: "en" | "zh" }) {
+export function Footer() {
   const currentYear = new Date().getFullYear();
-  const zh = lang === "zh";
 
   return (
     <footer className="site-footer border-t border-zinc-800 bg-zinc-950 text-zinc-400">
@@ -56,7 +55,7 @@ export function Footer({ lang = "en" }: { lang?: "en" | "zh" }) {
               <Image src="/img/logo.png" alt="ADE Smart Home Logo" fill sizes="160px" className="object-contain object-left" />
             </Link>
             <p className="mt-4 text-sm leading-6">
-              {zh ? "阿德莱德本地智能锁供货和安装，装完现场教你用，售后找得到人。" : "Smart lock supply and installation across Adelaide metro, with setup on site and local after-sales support."}
+              Smart lock supply and installation across Adelaide metro, with setup on site and local after-sales support.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {socialProfiles.map((href, index) => (
@@ -72,9 +71,9 @@ export function Footer({ lang = "en" }: { lang?: "en" | "zh" }) {
           </div>
 
           <section aria-labelledby="footer-contact" className="min-w-0 lg:order-last">
-            <h2 id="footer-contact">{zh ? "联系我们" : "Contact Us"}</h2>
-            <BusinessDetails lang={lang} />
-            <Link href={zh ? "/zh#lianxi" : "/contact#quote"} className="mt-1 font-semibold text-[#d9b98f]">{zh ? "免费报价" : "Request a Quote"}</Link>
+            <h2 id="footer-contact">Contact Us</h2>
+            <BusinessDetails />
+            <Link href="/contact#quote" className="mt-1 font-semibold text-[#d9b98f]">Request a Quote</Link>
           </section>
 
           <nav aria-labelledby="footer-services">
@@ -89,7 +88,6 @@ export function Footer({ lang = "en" }: { lang?: "en" | "zh" }) {
           <nav aria-labelledby="footer-explore">
             <h2 id="footer-explore">Explore</h2>
             <FooterLinks links={exploreLinks} />
-            {zh ? <Link href="/" hrefLang="en-AU" lang="en">English site</Link> : <Link href="/zh" hrefLang="zh-CN" lang="zh-CN">中文服务</Link>}
             <details className="mt-2 border-t border-zinc-800">
               <summary>More Links</summary>
               <FooterLinks links={moreLinks} />
@@ -111,7 +109,7 @@ export function Footer({ lang = "en" }: { lang?: "en" | "zh" }) {
 
         <div className="mt-4 border-t border-zinc-800 pt-3"><VisualEffectsControl /></div>
         <div className="mt-2 flex flex-col gap-2 text-xs md:flex-row md:items-center md:justify-between">
-          <p>© {currentYear} ADE Smart Home.{BUSINESS_ABN ? ` ABN ${BUSINESS_ABN}.` : ""} {zh ? "版权所有。" : "All rights reserved."}</p>
+          <p>© {currentYear} ADE Smart Home.{BUSINESS_ABN ? ` ABN ${BUSINESS_ABN}.` : ""} All rights reserved.</p>
           <div className="flex flex-wrap gap-x-5">
             <Link href="/privacy-policy">Privacy Policy</Link>{" "}
             <Link href="/delivery-and-returns">Warranty & Returns</Link>

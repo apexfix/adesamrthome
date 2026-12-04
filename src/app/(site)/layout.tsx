@@ -56,5 +56,5 @@ export const metadata: Metadata = {
 };
 
 export default function SiteLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <RootDocument lang="en">{children}</RootDocument>;
+  return <RootDocument>{children}</RootDocument>;
 }

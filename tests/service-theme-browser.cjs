@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 (async () => {
   const { chromium, webkit } = await import('file:///C:/Users/Linton/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
   const base = 'http://localhost:6650';
-  const routes = ['/airbnb-smart-lock-installation-adelaide', '/service-areas', '/smart-lock-installation-only-adelaide', '/smart-lock-supply-installation-adelaide', '/smart-lock-installation/adelaide-cbd', '/apartment-smart-lock-installation-adelaide', '/zh'];
+  const routes = ['/airbnb-smart-lock-installation-adelaide', '/service-areas', '/smart-lock-installation-only-adelaide', '/smart-lock-supply-installation-adelaide', '/smart-lock-installation/adelaide-cbd', '/apartment-smart-lock-installation-adelaide'];
   const results = [];
   const out = 'output/service-theme';
   await fs.mkdir(out, { recursive: true });
@@ -45,7 +45,7 @@ const fs = require('node:fs/promises');
               assert.equal(state.headingClear, true, `${route} heading/header ${font}`);
               assert.ok(state.links > 0);
               results.push({ engine, width, route, font, ...state });
-              if (font === '100%' && ['/service-areas', '/zh', '/smart-lock-installation-only-adelaide'].includes(route)) {
+              if (font === '100%' && ['/service-areas', '/smart-lock-installation-only-adelaide'].includes(route)) {
                 await page.screenshot({ path: `${out}/${engine}-${width}-${route.slice(1)}.png` });
                 await page.locator('main > section').nth(1).scrollIntoViewIfNeeded();
                 await page.screenshot({ path: `${out}/${engine}-${width}-${route.slice(1)}-body.png` });

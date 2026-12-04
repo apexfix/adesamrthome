@@ -30,7 +30,6 @@ function xmlUrl(
   loc: string,
   lastmod: string,
   images: string[] = [],
-  languages: { lang: string; href: string }[] = [],
 ) {
   const imageEntries = Array.from(
     new Set(images.map(toSiteImageUrl).filter((value): value is string => Boolean(value))),
@@ -43,26 +42,13 @@ function xmlUrl(
     </image:image>`,
     )
     .join("");
-  const languageEntries = languages
-    .map(
-      ({ lang, href }) => `
-    <xhtml:link rel="alternate" hreflang="${escapeXml(lang)}" href="${escapeXml(href)}" />`,
-    )
-    .join("");
-
   return `
   <url>
     <loc>${escapeXml(loc)}</loc>
     <lastmod>${escapeXml(lastmod)}</lastmod>
-    ${languageEntries}${imageEntries}
+    ${imageEntries}
   </url>`;
 }
-
-const homeLanguages = [
-  { lang: "x-default", href: siteUrl },
-  { lang: "en-AU", href: siteUrl },
-  { lang: "zh-CN", href: `${siteUrl}/zh` },
-];
 
 const installationImages = {
   x9: "/img/products/lockin-x9/real-install-02.jpg",
@@ -110,7 +96,6 @@ export async function GET() {
       `${siteUrl}/`,
       "2026-09-25",
       ["/img/hero/lockin-v5max-composition-v1.webp", "/img/hero/lockin-x9-composition-v1.webp"],
-      homeLanguages,
     ),
     xmlUrl(`${siteUrl}/products`, "2026-11-16"),
     xmlUrl(`${siteUrl}/about`, siteLastModified, [installationImages.v5Max]),
@@ -130,7 +115,6 @@ export async function GET() {
     xmlUrl(`${siteUrl}/contact`, siteLastModified),
     xmlUrl(`${siteUrl}/privacy-policy`, siteLastModified),
     xmlUrl(`${siteUrl}/delivery-and-returns`, siteLastModified),
-    xmlUrl(`${siteUrl}/zh`, siteLastModified, [], homeLanguages),
   ].join("");
 
   const suburbPages = serviceAreas
@@ -202,7 +186,6 @@ export async function GET() {
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
 ${staticPages}
 ${suburbPages}

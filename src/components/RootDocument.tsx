@@ -26,8 +26,6 @@ import {
 // Self-hosted at build time; the width axis gives headings a narrower, sturdier cut.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
 
-export type SiteLang = "en" | "zh";
-
 /** LocalBusiness schema shared by every page. Hours, phone and prices come from seoData constants. */
 export const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -68,13 +66,13 @@ export const localBusinessSchema = {
     contactType: "customer service",
     telephone: businessInfo.phoneInternational,
     email: businessInfo.email,
-    availableLanguage: ["English", "Chinese"],
+    availableLanguage: ["English"],
     areaServed: "AU-SA",
     description: "Text messages (SMS) and email only. We do not take phone calls.",
   },
   hasMap: GOOGLE_BUSINESS_URL,
   knowsAbout: coreServices,
-  knowsLanguage: ["en-AU", "zh-CN"],
+  knowsLanguage: ["en-AU"],
   makesOffer: [
     {
       "@type": "Offer",
@@ -108,7 +106,7 @@ const websiteSchema = {
   "@id": `${siteUrl}/#website`,
   url: siteUrl,
   name: "ADE Smart Home",
-  inLanguage: ["en-AU", "zh-CN"],
+  inLanguage: ["en-AU"],
   publisher: { "@id": `${siteUrl}/#business` },
 };
 
@@ -117,10 +115,10 @@ const productNavigation: ProductNavigationRoutes = Object.fromEntries(localProdu
   product.slug === "smart-lock-installation-only-service" ? "installation" : "locks",
 ]));
 
-/** The <html> shell for both root layouts: English routes in (site) and Chinese routes in /zh. */
-export function RootDocument({ lang, children }: { lang: SiteLang; children: ReactNode }) {
+/** The <html> shell for the English site. */
+export function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang={lang === "zh" ? "zh-CN" : "en-AU"} className={archivo.variable}>
+    <html lang="en-AU" className={archivo.variable}>
       <body className="antialiased">
         <script
           type="application/ld+json"
@@ -130,13 +128,13 @@ export function RootDocument({ lang, children }: { lang: SiteLang; children: Rea
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        <Header productNavigation={productNavigation} lang={lang} />
+        <Header productNavigation={productNavigation} />
         <div id="site-content" tabIndex={-1}>
           {/* Keep streamed route reconciliation separate from claiming this DOM wrapper. */}
           <Fragment key="route-content">{children}</Fragment>
         </div>
-        <Footer lang={lang} />
-        <MobileContactBar lang={lang} />
+        <Footer />
+        <MobileContactBar />
         <SiteAnalytics />
         <DisclosureMotion />
         <ProcessStepMotion />
