@@ -63,16 +63,27 @@ const sections = [
   {
     title: "ADE Smart Home hardware warranty and support",
     content: [
+      "Warranty provider: ADE Smart Home, 180 Franklin St, Adelaide SA 5000. Text / SMS: 0431 060 390. Email: info@adesmarthome.com.au. Please use SMS or email for support; we do not provide a telephone help line.",
       "For smart locks supplied by ADE Smart Home under this policy, the voluntary hardware warranty lasts two years from activation. It covers confirmed manufacturing defects in hardware parts. ADE Smart Home will repair or replace a covered part at no charge after assessment.",
       "Ordinary battery depletion or replacement and cosmetic wear are not covered by this voluntary hardware warranty. Your rights under the Australian Consumer Law remain unaffected.",
       "During the first six months after activation, a lock installed by ADE Smart Home with a confirmed covered hardware fault qualifies for a free on-site visit within our Adelaide service area. This hardware visit does not include help downloading an app, adding faces or fingerprints, or changing settings.",
       "After six months, contact us to arrange a return for free assessment, or choose a paid on-site visit at A$200 including GST per visit. We will explain the available options before any visit. This service choice does not limit any remedy you are entitled to under the Australian Consumer Law.",
-      "For as long as you own the lock, ADE Smart Home provides remote help with settings and app questions by SMS and email. We do not offer a telephone help line.",
-      "To make a claim, contact info@adesmarthome.com.au or text 0431 060 390 with your invoice or order details, lock model, activation date, a description of the problem and clear photos or video where useful. Contact us before returning a lock so we can provide return instructions. Do not remove a lock from your door before we have discussed a safe next step.",
+      "For as long as you own the lock, ADE Smart Home provides remote help with settings and app questions by SMS and email.",
+      "To make a claim, write to info@adesmarthome.com.au or ADE Smart Home, 180 Franklin St, Adelaide SA 5000, or text 0431 060 390. Include your invoice or order details, lock model, activation date, a description of the problem and clear photos or video where useful. We will assess the claim and explain the repair or replacement and service options. Contact us before returning a lock so we can provide return instructions. Do not remove a lock from your door before we have discussed a safe next step.",
+      "For a voluntary warranty claim, the customer initially pays any postage to send a lock for assessment. If we confirm a covered manufacturing defect, ADE Smart Home will reimburse reasonable postage agreed with us in advance and pay for returning the repaired or replacement part. Email the postage receipt to info@adesmarthome.com.au to claim reimbursement. If the fault is not covered, we will discuss any return postage before sending the lock back. The first-six-month covered hardware visit is free; a visit chosen after six months costs A$200 including GST. Any costs we must bear under the Australian Consumer Law remain our responsibility regardless of these voluntary-warranty arrangements.",
       "This policy applies to new ADE Smart Home supplied-lock orders accepted from its publication date. Any earlier written warranty or accepted quote remains in force for that purchase. Installation-only customers should claim the hardware warranty from their original seller or manufacturer; ADE Smart Home remains responsible for its installation work. Our 12-month workmanship warranty is separate from this hardware policy.",
       "Nothing in this policy excludes, restricts or modifies any consumer guarantee or remedy under the Australian Consumer Law.",
     ],
   },
+];
+
+const mandatoryConsumerGuaranteeText = [
+  "Our goods and services come with guarantees that cannot be excluded under the Australian Consumer Law. For major failures with the service, you are entitled:",
+  "to cancel your service contract with us; and",
+  "to a refund for the unused portion, or to compensation for its reduced value.",
+  "You are also entitled to choose a refund or replacement for major failures with goods.",
+  "If a failure with the goods or a service does not amount to a major failure, you are entitled to have the failure rectified in a reasonable time. If this is not done you are entitled to a refund for the goods and to cancel the contract for the service and obtain a refund of any unused portion.",
+  "You are also entitled to be compensated for any other reasonably foreseeable loss or damage from a failure in the goods or service.",
 ];
 
 const policySchema = {
@@ -144,6 +155,17 @@ export default function DeliveryAndReturnsPage() {
               </div>
             </section>
           ))}
+          <section aria-labelledby="consumer-guarantees">
+            <h2 id="consumer-guarantees" className="text-2xl font-black tracking-tight text-white">Australian Consumer Law guarantees</h2>
+            <div className="mt-4 space-y-4 text-sm leading-7 text-zinc-300 md:text-base">
+              <p>{mandatoryConsumerGuaranteeText[0]}</p>
+              <ul className="list-disc space-y-1 pl-6">
+                <li>{mandatoryConsumerGuaranteeText[1]}</li>
+                <li>{mandatoryConsumerGuaranteeText[2]}</li>
+              </ul>
+              {mandatoryConsumerGuaranteeText.slice(3).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </section>
         </div>
 
         <aside className="h-fit border border-zinc-800 bg-black p-6 md:p-8 lg:sticky lg:top-28">
