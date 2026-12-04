@@ -58,7 +58,7 @@ const steps = [
   { title: "我们远程看门型、报价", text: "一般当天回复：哪几款能装、要不要额外改动、总共多少钱，全部说清楚。不收定金。" },
   { title: "约时间上门安装", text: "标准安装一般 1 到 2 小时。我们用专用工具和开孔模板，装完把粉尘吸干净。" },
   { title: "现场教你用", text: "陪你录指纹、设密码、连 App，家里人都试一遍开门，没问题我们再走。" },
-  { title: "售后找得到人", text: `安装工艺保修 12 个月，锁具按厂家保修。用着有问题直接打 ${businessInfo.phoneDisplay}。` },
+  { title: "售后找得到人", text: `本店供应的锁自激活起享两年硬件保修；本店安装的锁前 6 个月符合条件的硬件故障免费上门。设置与 App 问题可长期通过短信 ${businessInfo.phoneDisplay} 或邮件 ${businessInfo.email} 咨询。安装工艺保修 12 个月。` },
 ];
 
 const faqs = [
@@ -175,7 +175,7 @@ export default function ChineseHomePage() {
             <Camera className="h-7 w-7 text-[#c5a47e]" aria-hidden="true" />
             <h3 className="mt-4 text-xl font-bold">装完有人管</h3>
             <p className="mt-3 leading-7 text-zinc-300">
-              加家人指纹、改密码、App 连不上，打个电话就行。安装工艺保修 12 个月，锁具按厂家保修。
+              加家人指纹、改密码、App 连不上，可长期通过短信或邮件咨询。我们供应的锁自激活起享两年硬件保修；本店安装的锁前 6 个月符合条件的硬件故障免费上门，之后可免费寄回检测，或预约每次含 GST 200 澳元的上门服务。安装工艺保修 12 个月。
             </p>
           </div>
         </div>

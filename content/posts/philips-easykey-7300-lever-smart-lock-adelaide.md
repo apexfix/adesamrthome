@@ -41,4 +41,4 @@ Not sure your door suits? Send four photos (outside, inside, edge and frame) for
 - [Smart locks we supply and install, from $599](/smart-lock-supply-installation-adelaide)
 - [Installation-only service for a lock you already own](/smart-lock-installation-only-adelaide)
 
-The 2-year warranty applies to locks we supply: if the lock develops a fault within 2 years, we come to you and replace it free. A lock you bought elsewhere keeps its own manufacturer's warranty.
+For new ADE Smart Home supplied-lock orders, confirmed manufacturing defects are covered by a two-year hardware warranty from activation. Locks we install qualify for free on-site hardware service during the first six months; after that, contact us about a free return assessment or a paid visit. Earlier written promises remain valid for those purchases. A lock bought elsewhere keeps its seller's or manufacturer's hardware warranty. See our [warranty and returns policy](/delivery-and-returns) for the full terms.

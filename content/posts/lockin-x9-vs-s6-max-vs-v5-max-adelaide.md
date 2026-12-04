@@ -64,7 +64,7 @@ Choose the V5 Max when:
 - **Lockin S6 Max:** A$1,199 including the lock and standard Adelaide installation
 - **Lockin V5 Max:** A$1,350 including the lock and standard Adelaide installation
 
-Each of these three ADE packages includes the stated two-year local warranty. Covered lock faults are assessed and replaced under the warranty terms rather than repaired.
+Each of these three ADE packages includes the stated two-year local warranty. Confirmed manufacturing defects are repaired or replaced after assessment. For new orders, ADE-installed locks qualify for free on-site hardware service during the first six months; after that, arrange a free return assessment or a paid A$200 including GST visit. Earlier written promises remain valid. See our [warranty and returns policy](/delivery-and-returns).
 
 ## The Door Still Decides
 

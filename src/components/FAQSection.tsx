@@ -65,7 +65,7 @@ const faqs = [
   {
     question: "What warranty do you provide?",
     answer:
-      "We provide local Adelaide after-sales support and warranty support depending on the product and installation package. For supplied products, we offer local support and help with troubleshooting, app setup and installation-related issues.",
+      "ADE-supplied locks have a two-year hardware warranty from activation for confirmed manufacturing defects. For locks we install, covered hardware faults receive a free on-site visit during the first six months. After that, arrange a return for free assessment or a paid A$200 including GST on-site visit. We provide lifetime settings and app help by SMS and email. Existing written terms and Australian Consumer Law rights remain unaffected. See Warranty & Returns for full terms.",
   },
 ];
 

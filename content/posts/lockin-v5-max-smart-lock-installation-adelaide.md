@@ -36,7 +36,7 @@ Door thickness, mortise space and existing holes affect whether the lock can be 
 
 ## What the A$1,350 Package Covers
 
-The current ADE Smart Home V5 Max package is **A$1,350**, including the lock and standard Adelaide installation after compatibility confirmation. It includes the stated two-year local warranty. Covered lock faults are assessed and replaced under the warranty terms rather than repaired.
+The current ADE Smart Home V5 Max package is **A$1,350**, including the lock and standard Adelaide installation after compatibility confirmation. It includes the stated two-year local warranty. Confirmed manufacturing defects are repaired or replaced after assessment. For new orders, ADE-installed locks qualify for free on-site hardware service during the first six months; after that, arrange a free return assessment or a paid A$200 including GST visit. Earlier written promises remain valid. See our [warranty and returns policy](/delivery-and-returns).
 
 The standard price does not conceal extensive door repair, unusual metalwork or additional parts that cannot be confirmed from the normal installation scope. Any extra work is explained and quoted before booking.
 

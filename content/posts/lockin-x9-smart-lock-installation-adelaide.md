@@ -36,7 +36,7 @@ Our [smart lock door compatibility guide](/blog/smart-lock-door-compatibility-ch
 
 ## What the X9 Package Includes
 
-The current ADE Smart Home X9 package is **A$699**, including the lock and standard Adelaide installation after compatibility confirmation. It also includes the stated two-year local warranty. Covered lock faults are assessed and replaced under the warranty terms rather than repaired.
+The current ADE Smart Home X9 package is **A$699**, including the lock and standard Adelaide installation after compatibility confirmation. It also includes the stated two-year local warranty. Confirmed manufacturing defects are repaired or replaced after assessment. For new orders, ADE-installed locks qualify for free on-site hardware service during the first six months; after that, arrange a free return assessment or a paid A$200 including GST visit. Earlier written promises remain valid. See our [warranty and returns policy](/delivery-and-returns).
 
 Extra parts, repairs to an existing door, extensive modification or non-standard metalwork are not hidden inside the standard package. If the door needs additional work, we explain the scope and quote it before the appointment is confirmed.
 

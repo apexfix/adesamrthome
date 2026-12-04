@@ -60,8 +60,8 @@ export const SERVICE_AREA_LABEL = "Adelaide metro";
 export const SERVICE_AREA_LABEL_ZH = "阿德莱德市区及周边";
 
 export const WARRANTY_SUMMARY =
-  "12-month workmanship warranty on every installation. Products are covered by the manufacturer’s warranty.";
-export const WARRANTY_SUMMARY_ZH = "安装工艺保修 12 个月；锁具本身按厂家保修。";
+  "12-month workmanship warranty. ADE-supplied locks: 2-year hardware warranty from activation; free on-site hardware service for the first 6 months when we install the lock. Terms apply.";
+export const WARRANTY_SUMMARY_ZH = "安装工艺保修 12 个月；本店供应的锁自激活起享两年硬件保修，本店安装的锁前 6 个月硬件故障免费上门，详情见保修条款。";
 
 /** Supply + install package price shown in the hero and schema. */
 export const PACKAGE_FROM_PRICE = 599;

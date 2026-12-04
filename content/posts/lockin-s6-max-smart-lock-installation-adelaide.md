@@ -38,7 +38,7 @@ These features make the S6 Max most relevant to households that want both biomet
 
 ## Supplied and Installed Price
 
-The current S6 Max package is **A$1,199**, including the lock and standard Adelaide installation after the door is approved. The package includes the stated two-year local warranty. Covered lock faults are assessed and replaced under the warranty terms rather than repaired.
+The current S6 Max package is **A$1,199**, including the lock and standard Adelaide installation after the door is approved. The package includes the stated two-year local warranty. Confirmed manufacturing defects are repaired or replaced after assessment. For new orders, ADE-installed locks qualify for free on-site hardware service during the first six months; after that, arrange a free return assessment or a paid A$200 including GST visit. Earlier written promises remain valid. See our [warranty and returns policy](/delivery-and-returns).
 
 Non-standard door preparation, repairs, additional components or substantial custom work are discussed and quoted before booking. This keeps the advertised package clear while allowing for doors that need more than a standard installation.
 

@@ -211,12 +211,6 @@ const installationPhotosBySlug: Record<string, { src: string; alt: string }[]> =
   ],
 };
 
-const replacementWarrantySlugs = new Set([
-  "lockin-x9-smart-lock",
-  "lockin-s6-max-smart-lock",
-  "lockin-v5-max-smart-lock",
-]);
-
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = await getProduct(slug);
@@ -234,7 +228,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const stock = getProductStock(product);
   const hasSeparateInstallationPrice =
     product.price_includes_installation === false && installedPrice !== null;
-  const hasReplacementWarranty = replacementWarrantySlugs.has(product.slug);
   const brandName = getProductBrand(product);
   const brandPath = isService ? null : getSmartLockBrandUrl(brandName);
   const brandUrl = brandPath ? `${siteUrl}${brandPath}` : undefined;
@@ -547,14 +540,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className="product-scope my-4 text-sm leading-6 text-zinc-300">
                 {isService
                   ? "Installation only; the customer supplies the smart lock. Standard prices apply after compatibility confirmation. Extra parts, repairs and non-standard work are quoted before booking."
-                  : hasSeparateInstallationPrice
-                    ? "Door compatibility is confirmed before booking. Non-standard installation work is quoted first if required."
                     : product.support_summary
                       ? product.support_summary
-                      : hasReplacementWarranty
-                      ? "Includes a 2-year local warranty. Covered lock faults are replaced after assessment under the warranty terms."
-                      : "Product support and warranty terms are confirmed before booking."}
+                      : hasSeparateInstallationPrice
+                        ? "ADE-supplied lock: two-year hardware warranty from activation. Free on-site hardware service for covered faults in the first six months applies when ADE Smart Home installs it. Door compatibility and non-standard work are confirmed before booking."
+                        : "ADE-supplied lock: two-year hardware warranty from activation. Covered manufacturing defects are repaired or replaced after assessment. Free on-site hardware service applies for the first six months when installed by ADE Smart Home."}
               </p>
+              {!isService && <Link href="/delivery-and-returns" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#d9b98f] underline underline-offset-4">Warranty and support terms</Link>}
               <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold">
                 <a
                   href={`mailto:${businessInfo.email}?subject=Door%20Photos%20for%20Install&body=${emailPrefill}`}

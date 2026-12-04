@@ -8,13 +8,13 @@ import {
 } from "@/lib/seoData";
 
 export const metadata: Metadata = {
-  title: "Delivery, Cancellations and Returns",
+  title: "Delivery, Returns and Warranty",
   description:
     "Delivery, cancellation, return and warranty information for ADE Smart Home smart lock supply and installation packages in Adelaide.",
   alternates: { canonical: deliveryAndReturnsUrl },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Delivery, Cancellations and Returns | ADE Smart Home",
+    title: "Delivery, Returns and Warranty | ADE Smart Home",
     description:
       "Delivery, cancellation, return and warranty information for ADE Smart Home installation packages.",
     url: deliveryAndReturnsUrl,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Delivery, Cancellations and Returns",
+    title: "Delivery, Returns and Warranty",
     description:
       "Delivery, cancellation, return and warranty information for ADE Smart Home installation packages.",
     images: ["/img/og/ade-smart-home-adelaide.jpg"],
@@ -61,9 +61,16 @@ const sections = [
     ],
   },
   {
-    title: "Warranty and support",
+    title: "ADE Smart Home hardware warranty and support",
     content: [
-      "Warranty coverage and local after-sales support are stated in the accepted quote or package description. Keep your invoice, quote and any product documentation. When reporting an issue, include the lock model, installation address, a short description and clear photos or video where useful.",
+      "For smart locks supplied by ADE Smart Home under this policy, the voluntary hardware warranty lasts two years from activation. It covers confirmed manufacturing defects in hardware parts. ADE Smart Home will repair or replace a covered part at no charge after assessment.",
+      "Ordinary battery depletion or replacement and cosmetic wear are not covered by this voluntary hardware warranty. Your rights under the Australian Consumer Law remain unaffected.",
+      "During the first six months after activation, a lock installed by ADE Smart Home with a confirmed covered hardware fault qualifies for a free on-site visit within our Adelaide service area. This hardware visit does not include help downloading an app, adding faces or fingerprints, or changing settings.",
+      "After six months, contact us to arrange a return for free assessment, or choose a paid on-site visit at A$200 including GST per visit. We will explain the available options before any visit. This service choice does not limit any remedy you are entitled to under the Australian Consumer Law.",
+      "For as long as you own the lock, ADE Smart Home provides remote help with settings and app questions by SMS and email. We do not offer a telephone help line.",
+      "To make a claim, contact info@adesmarthome.com.au or text 0431 060 390 with your invoice or order details, lock model, activation date, a description of the problem and clear photos or video where useful. Contact us before returning a lock so we can provide return instructions. Do not remove a lock from your door before we have discussed a safe next step.",
+      "This policy applies to new ADE Smart Home supplied-lock orders accepted from its publication date. Any earlier written warranty or accepted quote remains in force for that purchase. Installation-only customers should claim the hardware warranty from their original seller or manufacturer; ADE Smart Home remains responsible for its installation work. Our 12-month workmanship warranty is separate from this hardware policy.",
+      "Nothing in this policy excludes, restricts or modifies any consumer guarantee or remedy under the Australian Consumer Law.",
     ],
   },
 ];
@@ -75,7 +82,7 @@ const policySchema = {
       "@type": "WebPage",
       "@id": `${deliveryAndReturnsUrl}#webpage`,
       url: deliveryAndReturnsUrl,
-      name: "Delivery, Cancellations and Returns",
+      name: "Delivery, Returns and Warranty",
       description:
         "Delivery, cancellation, return and warranty information for ADE Smart Home smart lock supply and installation packages in Adelaide.",
       isPartOf: { "@id": `${siteUrl}/#website` },
@@ -94,7 +101,7 @@ const policySchema = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Delivery, Cancellations and Returns",
+          name: "Delivery, Returns and Warranty",
           item: deliveryAndReturnsUrl,
         },
       ],
@@ -115,13 +122,13 @@ export default function DeliveryAndReturnsPage() {
             ADE Smart Home
           </p>
           <h1 className="max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
-            Delivery, Cancellations and Returns
+            Delivery, Returns and Warranty
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-400 md:text-lg">
             How supplied smart locks reach your Adelaide installation appointment, and what to do
             when a booking, product or completed installation needs attention.
           </p>
-          <p className="mt-4 text-sm text-zinc-400">Last updated: 11 September 2026</p>
+          <p className="mt-4 text-sm text-zinc-400">Last updated: 4 December 2026</p>
         </div>
       </header>
 

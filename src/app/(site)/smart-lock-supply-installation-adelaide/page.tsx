@@ -65,7 +65,7 @@ const packages = [
     image: "/img/products/lockin-x9/real-install-02.jpg",
     imageAlt: "Lockin X9 smart lock installed on an Adelaide door",
     inclusionText: "Lock + standard installation + 2-year local warranty",
-    warrantyText: "2 years",
+    warrantyText: "2 years hardware",
     features: ["Fingerprint", "PIN and NFC", "App and Bluetooth", "Physical backup key"],
   },
   {
@@ -78,7 +78,7 @@ const packages = [
     image: "/img/products/lockin-sv40/real-install-03.jpg",
     imageAlt: "Lockin SV40 smart lock installed on an Adelaide door",
     inclusionText: "Lock + standard installation + local product support",
-    warrantyText: "Terms confirmed before booking",
+    warrantyText: "2 years hardware",
     features: ["Finger-vein recognition", "Push-pull design", "PIN, NFC and app", "Auto-lock convenience"],
   },
   {
@@ -92,7 +92,7 @@ const packages = [
     imageAlt: "Lockin OLA Slim single-side fingerprint smart lock in black",
     imageFit: "contain",
     inclusionText: "Lock + standard installation + local product support",
-    warrantyText: "Terms confirmed before booking",
+    warrantyText: "2 years hardware",
     features: ["Exterior fingerprint", "PIN and temporary codes", "Compatible NFC cards", "Bluetooth app access"],
   },
   {
@@ -105,7 +105,7 @@ const packages = [
     image: "/img/products/lockin-s6-max/real-install-04.jpg",
     imageAlt: "Lockin S6 Max smart lock installed on an Adelaide door",
     inclusionText: "Lock + standard installation + 2-year local warranty",
-    warrantyText: "2 years",
+    warrantyText: "2 years hardware",
     features: ["3D face recognition", "Finger-vein access", "Dual cameras", "Remote video calling"],
   },
   {
@@ -118,7 +118,7 @@ const packages = [
     image: "/img/products/lockin-v5-max/real-install-04.jpg",
     imageAlt: "Lockin V5 Max smart lock installed on an Adelaide door",
     inclusionText: "Lock + standard installation + 2-year local warranty",
-    warrantyText: "2 years",
+    warrantyText: "2 years hardware",
     features: ["Palm-vein recognition", "3D Face ID", "2K video doorbell", "Apple HomeKit"],
   },
   {
@@ -132,7 +132,7 @@ const packages = [
     imageAlt: "Kaadas K70 SE exterior and interior smart lock panels",
     imageFit: "contain",
     inclusionText: "Lock + standard installation + local product support",
-    warrantyText: "Terms confirmed before booking",
+    warrantyText: "2 years hardware",
     features: ["3D face recognition", "FPC fingerprint sensor", "Integrated 2.4 GHz Wi-Fi", "4.94-inch indoor display"],
   },
 ];
@@ -150,7 +150,7 @@ const priorities = [
     title: "Fast family access",
     choice: "Lockin SV40 · $799 all-inclusive",
     detail:
-      "Includes the Lockin SV40 and standard installation. Finger-vein recognition and a push-pull body make entry quick and simple; support and warranty terms are confirmed before booking.",
+      "Includes the Lockin SV40, standard installation and a two-year hardware warranty from activation. Finger-vein recognition and a push-pull body make entry quick and simple.",
   },
   {
     icon: ScanFace,
@@ -179,7 +179,7 @@ const faqs = [
   {
     question: "Do the listed prices include installation?",
     answer:
-      "Yes. Each all-inclusive package price includes the selected smart lock and standard installation after we confirm the lock is suitable for your door. The X9, S6 Max and V5 Max packages include the stated 2-year local warranty. Warranty and support terms for other models are confirmed before booking. Unusual door construction, extensive modification or repair work is discussed and quoted first.",
+      "Yes. Each all-inclusive package price includes the selected smart lock and standard installation after we confirm the lock is suitable for your door. For new orders, ADE-supplied locks have a two-year hardware warranty from activation, with free on-site hardware service for covered faults during the first six months when we install the lock. Earlier written terms remain valid for those purchases. Unusual door construction, extensive modification or repair work is discussed and quoted first.",
   },
   {
     question: "How do I know which smart lock fits my door?",

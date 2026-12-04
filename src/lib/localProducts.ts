@@ -147,7 +147,7 @@ export const localProducts = [
     brands: [{ id: 11, name: "ORVIBO", slug: "orvibo" }],
     prices: { price: "59900", regular_price: "59900", sale_price: "59900", currency_code: "AUD", currency_symbol: "$", currency_minor_unit: 2 },
     price_includes_installation: true,
-    support_summary: "A$599 includes the ORVIBO S2 and standard Adelaide installation, subject to a free door compatibility check.",
+    support_summary: "A$599 includes the ORVIBO S2 and standard Adelaide installation. Two-year hardware warranty from activation; free on-site hardware service for covered faults in the first six months. Door compatibility is checked first.",
     images: [
       { id: 901302, src: "/img/products/orvibo-s2/orvibo-s2-official-pair.png", alt: "Official ORVIBO S2 product image showing two black panels with gold handles" },
       { id: 901304, src: "/img/products/orvibo-s2/orvibo-s2-installed-close.jpg", alt: "ORVIBO S2 black smart lock with gold handle fitted to a timber door" },
@@ -192,7 +192,7 @@ export const localProducts = [
     brands: [{ id: 11, name: "ORVIBO", slug: "orvibo" }],
     prices: { price: "59900", regular_price: "59900", sale_price: "59900", currency_code: "AUD", currency_symbol: "$", currency_minor_unit: 2 },
     price_includes_installation: true,
-    support_summary: "A$599 includes the ORVIBO C1 and standard Adelaide installation, subject to a free door compatibility check.",
+    support_summary: "A$599 includes the ORVIBO C1 and standard Adelaide installation. Two-year hardware warranty from activation; free on-site hardware service for covered faults in the first six months. Door compatibility is checked first.",
     images: [
       { id: 901202, src: "/img/products/orvibo-c1/orvibo-c1-official-pair.png", alt: "Official ORVIBO C1 product image showing the front and rear black lock panels" },
       { id: 901204, src: "/img/products/orvibo-c1/orvibo-c1-installed-close.jpg", alt: "ORVIBO C1 black smart lock installed on a timber entry door" },
@@ -231,11 +231,11 @@ export const localProducts = [
       </ul>
       <h2>Included Adelaide Installation</h2>
       <p>We check your door, frame and existing lock before confirming the installation. Standard installation includes fitting the lock, setting up the mobile app where applicable and helping you enrol your access methods. Additional parts or non-standard door work are quoted before booking.</p>
-      <h2>Two Years of Local On-Site Repair</h2>
-      <p>For covered lock faults within two years of installation, ADE Smart Home provides free on-site repair in its Adelaide service area. Contact us with your order details if a fault develops so we can assess and arrange a visit. This local service is provided by ADE Smart Home and is separate from the manufacturer's warranty terms.</p>
+      <h2>Hardware Warranty and Local Support</h2>
+      <p>For new orders under ADE Smart Home's current policy, the Veno Pro has a two-year hardware warranty from activation for confirmed manufacturing defects. When ADE Smart Home installs the lock, covered hardware faults receive free on-site service in the first six months. After six months, arrange a return for free assessment or a paid A$200 including GST on-site visit. Earlier written warranty commitments remain valid for those purchases. See our <a href="/delivery-and-returns">warranty and returns policy</a> for full terms.</p>
       <h2>Check Your Door Before Ordering</h2>
       <p>Send clear photos of the outside and inside of your door, the door edge, existing lock, frame and any screen door. We will confirm whether Veno Pro is suitable before booking your installation.</p>
-      <p>Product features are based on the <a href="https://atsmartlock.com.au/products/veno-pro">Lockin Veno Pro product information</a>. Ask us about the A$999 installed package and your door's compatibility.</p>
+      <p>Ask ADE Smart Home about the A$999 installed package, product features and your door's compatibility.</p>
     `,
     categories: [
       { id: 1, name: "SMART LOCK", slug: "smart-lock" },
@@ -254,7 +254,7 @@ export const localProducts = [
       currency_code: "AUD", currency_symbol: "$", currency_minor_unit: 2,
     },
     price_includes_installation: true,
-    support_summary: "A$999 includes the lock and standard Adelaide installation. Covered lock faults receive free on-site repair for two years within our Adelaide service area. Door compatibility is checked before booking.",
+    support_summary: "A$999 includes the lock and standard Adelaide installation. Two-year hardware warranty from activation; free on-site hardware service for covered faults in the first six months. Earlier written terms remain valid. Door compatibility is checked before booking.",
     images: [
       { id: 901101, src: "/img/products/lockin-veno-pro/gallery/veno-pro-01.png", alt: "Black Lockin Veno Pro front and rear smart lock panels" },
       { id: 901102, src: "/img/products/lockin-veno-pro/gallery/veno-pro-03.png", alt: "Exploded view of the Lockin Veno Pro camera and keypad assembly" },
@@ -268,7 +268,7 @@ export const localProducts = [
       { id: 6, name: "Connectivity", options: ["Matter over Thread", "Wi-Fi"] },
       { id: 7, name: "Exterior Rating", options: ["IP65"] },
       { id: 8, name: "Battery", options: ["5000mAh rechargeable"] },
-      { id: 9, name: "Included Service", options: ["Standard Adelaide installation", "Two years of free on-site repair for covered lock faults"] },
+      { id: 9, name: "Included Service", options: ["Standard Adelaide installation", "Two-year hardware warranty from activation", "Free on-site hardware service for covered faults in the first six months"] },
     ],
   },
   {

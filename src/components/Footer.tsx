@@ -114,7 +114,7 @@ export function Footer({ lang = "en" }: { lang?: "en" | "zh" }) {
           <p>© {currentYear} ADE Smart Home.{BUSINESS_ABN ? ` ABN ${BUSINESS_ABN}.` : ""} {zh ? "版权所有。" : "All rights reserved."}</p>
           <div className="flex flex-wrap gap-x-5">
             <Link href="/privacy-policy">Privacy Policy</Link>{" "}
-            <Link href="/delivery-and-returns">Delivery & Returns</Link>
+            <Link href="/delivery-and-returns">Warranty & Returns</Link>
           </div>
         </div>
       </div>
