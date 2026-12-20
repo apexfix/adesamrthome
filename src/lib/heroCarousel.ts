@@ -7,6 +7,7 @@ export interface HeroSlide {
   href: string;
   src: string;
   alt: string;
+  sizes?: string;
 }
 
 export interface CarouselState {

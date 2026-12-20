@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/SiteAnalytics";
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Instagram, Link2 } from "lucide-react";
@@ -111,6 +112,7 @@ export function Footer() {
         <div className="mt-2 flex flex-col gap-2 text-xs md:flex-row md:items-center md:justify-between">
           <p>© {currentYear} ADE Smart Home.{BUSINESS_ABN ? ` ABN ${BUSINESS_ABN}.` : ""} All rights reserved.</p>
           <div className="flex flex-wrap gap-x-5">
+            <CookieSettings />
             <Link href="/privacy-policy">Privacy Policy</Link>{" "}
             <Link href="/delivery-and-returns">Warranty & Returns</Link>
           </div>

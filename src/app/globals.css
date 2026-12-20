@@ -318,6 +318,11 @@ body:has(.site-header[data-menu-open="true"]) .mobile-contact-dock { display: no
 /* Recovery pages provide their own destinations, including without scripts. */
 body:has(:is([data-not-found], [data-page-recovery], [data-enquiry-thank-you], [data-enquiry-receipt])) :is(.mobile-contact-dock, .mobile-contact-spacer) { display: none; }
 .mobile-contact-dock[data-primary-visible="true"]:not(:focus-within) { display: none; }
+@media (max-width: 767px) {
+  .mobile-contact-dock[data-primary-visible="true"]:not(:focus-within) ~ .cookie-panel {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
 .mobile-contact-dock[data-primary-visible="false"] { animation: contact-dock-in 220ms ease-out; }
 @media (max-width: 767px) {
   /* Native anchor/focus scrolling also needs clearance before hydration. */

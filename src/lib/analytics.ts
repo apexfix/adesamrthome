@@ -31,6 +31,36 @@ declare global {
   }
 }
 
+export const CONSENT_KEY = "ade-measurement-v1";
+export type Consent = "accepted" | "declined";
+
+let memoryChoice: Consent | undefined;
+
+export function readConsent(): Consent | null {
+  if (memoryChoice) return memoryChoice;
+  try {
+    const choice = window.localStorage.getItem(CONSENT_KEY);
+    if (choice === "accepted" || choice === "declined") return choice;
+  } catch { /* Storage may be disabled. */ }
+  return null;
+}
+
+export function saveConsent(choice: Consent) {
+  try {
+    window.localStorage.setItem(CONSENT_KEY, choice);
+    memoryChoice = undefined;
+  } catch {
+    memoryChoice = choice;
+  }
+}
+
+export function clearAttribution() {
+  try {
+    window.sessionStorage.removeItem(STORAGE_KEY);
+    window.sessionStorage.removeItem("ade_completed_lead");
+  } catch { /* No accessible session data. */ }
+}
+
 const STORAGE_KEY = "ade-lead-attribution-v1";
 
 const emptyAttribution: LeadAttribution = {
@@ -91,7 +121,7 @@ function getSafeReferrer(): string {
 }
 
 export function captureLeadAttribution(): LeadAttribution {
-  if (typeof window === "undefined") return emptyAttribution;
+  if (typeof window === "undefined" || readConsent() !== "accepted") return emptyAttribution;
 
   const searchParams = new URLSearchParams(window.location.search);
   const attributionKeys = [
@@ -190,7 +220,7 @@ export function trackEvent(
   eventName: string,
   parameters: AnalyticsParameters = {},
 ) {
-  if (typeof window === "undefined" || !window.gtag) return;
+  if (typeof window === "undefined" || readConsent() !== "accepted" || !window.gtag) return;
 
   const safeParameters = Object.fromEntries(
     Object.entries(parameters).filter(
@@ -204,6 +234,7 @@ export function trackEvent(
 export function trackGoogleAdsLead() {
   if (
     typeof window === "undefined" ||
+    readConsent() !== "accepted" ||
     !window.gtag ||
     !googleAdsId ||
     !googleAdsLeadLabel
@@ -217,13 +248,13 @@ export function trackGoogleAdsLead() {
 }
 
 export function trackMetaPageView() {
-  if (typeof window === "undefined" || !window.fbq) return;
+  if (typeof window === "undefined" || readConsent() !== "accepted" || !window.fbq) return;
 
   window.fbq("track", "PageView");
 }
 
 export function trackMetaLead(parameters: AnalyticsParameters = {}) {
-  if (typeof window === "undefined" || !window.fbq) return;
+  if (typeof window === "undefined" || readConsent() !== "accepted" || !window.fbq) return;
 
   const safeParameters = Object.fromEntries(
     Object.entries(parameters).filter(

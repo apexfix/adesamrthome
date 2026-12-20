@@ -90,18 +90,27 @@ const productInstallationImages: Record<string, string[]> = {
   ),
 };
 
+function latestDate(...values: (string | undefined)[]) {
+  return values.filter((date): date is string => Boolean(date)).sort().pop() || siteLastModified;
+}
+
 export async function GET() {
+  // Keep explicit release dates as a floor for source archives and shallow builds.
+  const catalogueDate = latestDate("2026-12-04", process.env.SITEMAP_CATALOGUE_DATE);
+  const contactDate = latestDate("2026-12-20", process.env.SITEMAP_CONTACT_DATE);
+  const blogDate = latestDate("2026-12-04", process.env.SITEMAP_BLOG_DATE);
   const staticPages = [
     xmlUrl(
       `${siteUrl}/`,
-      "2026-09-25",
-      ["/img/hero/lockin-v5max-composition-v1.webp", "/img/hero/lockin-x9-composition-v1.webp"],
+      latestDate(contactDate, catalogueDate, blogDate, process.env.SITEMAP_HOME_DATE),
+      ["/img/hero/lockin-v5max-composition-v1.webp", "/img/hero/lockin-x9-composition-v1.webp",
+        "/img/installations/lockin-v5-max-63mm-timber-door-adelaide/lockin-v5-max-black-63mm-timber-door.webp"],
     ),
-    xmlUrl(`${siteUrl}/products`, "2026-11-16"),
+    xmlUrl(`${siteUrl}/products`, catalogueDate),
     xmlUrl(`${siteUrl}/about`, siteLastModified, [installationImages.v5Max]),
     xmlUrl(`${siteUrl}/brands`, siteLastModified),
-    xmlUrl(`${siteUrl}/brands/lockin`, "2026-10-28", [installationImages.x9, installationImages.s6Max, installationImages.v5Max]),
-    xmlUrl(`${siteUrl}/brands/kaadas`, siteLastModified, ["/img/products/kaadas-k70-se/product/kaadas-k70-se-product-01.png"]),
+    xmlUrl(`${siteUrl}/brands/lockin`, catalogueDate, [installationImages.x9, installationImages.s6Max, installationImages.v5Max]),
+    xmlUrl(`${siteUrl}/brands/kaadas`, catalogueDate, ["/img/products/kaadas-k70-se/product/kaadas-k70-se-product-01.png"]),
     xmlUrl(`${siteUrl}/service-areas`, siteLastModified),
     xmlUrl(`${siteUrl}/smart-lock-supply-installation-adelaide`, siteLastModified, [installationImages.x9, installationImages.s6Max, installationImages.v5Max]),
     xmlUrl(`${siteUrl}/smart-lock-installation-only-adelaide`, siteLastModified, [installationImages.x9, "/img/products/lockin-ola-slim/real-install-edge.jpg"]),
@@ -110,11 +119,11 @@ export async function GET() {
     xmlUrl(`${siteUrl}/apartment-smart-lock-installation-adelaide`, siteLastModified, ["/img/products/lockin-x9/real-install-01.jpg"]),
     xmlUrl(`${siteUrl}/property-manager-smart-lock-installation-adelaide`, siteLastModified, [installationImages.s50m]),
     xmlUrl(`${siteUrl}/new-home-smart-lock-installation-adelaide`, siteLastModified, ["/img/products/lockin-v5-max/real-install-02.jpg"]),
-    xmlUrl(`${siteUrl}/blog`, siteLastModified),
-    xmlUrl(`${siteUrl}/gallery`, "2026-09-25", installationProjects.map(project => project.image)),
-    xmlUrl(`${siteUrl}/contact`, siteLastModified),
-    xmlUrl(`${siteUrl}/privacy-policy`, siteLastModified),
-    xmlUrl(`${siteUrl}/delivery-and-returns`, siteLastModified),
+    xmlUrl(`${siteUrl}/blog`, blogDate),
+    xmlUrl(`${siteUrl}/gallery`, latestDate("2026-11-24", process.env.SITEMAP_GALLERY_DATE), installationProjects.map(project => project.image)),
+    xmlUrl(`${siteUrl}/contact`, contactDate),
+    xmlUrl(`${siteUrl}/privacy-policy`, latestDate("2026-12-20", process.env.SITEMAP_POLICY_DATE)),
+    xmlUrl(`${siteUrl}/delivery-and-returns`, latestDate("2026-12-04", process.env.SITEMAP_WARRANTY_DATE)),
   ].join("");
 
   const suburbPages = serviceAreas
@@ -142,7 +151,7 @@ export async function GET() {
           ...(product.detail_images || []).map((image) => image.src),
         ];
 
-        return xmlUrl(`${siteUrl}/products/${slug}`, product.last_modified || siteLastModified, productImages);
+        return xmlUrl(`${siteUrl}/products/${slug}`, latestDate(product.last_modified, catalogueDate), productImages);
       })
       .join("");
   } catch (error) {

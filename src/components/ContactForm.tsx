@@ -13,7 +13,7 @@ import {
   Send,
   X,
 } from "lucide-react";
-import { captureLeadAttribution, trackEvent } from "@/lib/analytics";
+import { captureLeadAttribution, readConsent, trackEvent } from "@/lib/analytics";
 import { BUSINESS_HOURS, businessInfo } from "@/lib/seoData";
 import { analyticsProductId, contactValidationIssue, propertyOptions, serviceOptions, timingOptions } from "@/lib/enquiry";
 import { ContactCopyButton } from "@/components/ContactCopyButton";
@@ -313,7 +313,7 @@ export function ContactForm({
       completedRef.current = true;
       try {
         sessionStorage.setItem(ENQUIRY_RECEIPT_KEY, JSON.stringify({ leadId: result.leadId, service: formData.service }));
-        sessionStorage.setItem(
+        if (readConsent() === "accepted") sessionStorage.setItem(
           "ade_completed_lead",
           JSON.stringify({
             service: formData.service,
@@ -658,63 +658,73 @@ export function ContactForm({
 
               {contactIssue && <p id={contactErrorId} role="alert" className="enquiry-error border-l-4 px-3 py-3 text-sm">{contactIssue.message}</p>}
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="space-y-2 enquiry-label">
-                  Property type <span className="font-normal normal-case">optional</span>
-                  <select
-                    name="propertyType"
-                    value={formData.propertyType}
-                    onChange={handleChange}
-                    className="enquiry-input h-12 w-full px-4 font-normal"
-                  >
-                    {propertyOptions.map((option) => (
-                      <option key={option.value} value={option.value}>{option.label}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="space-y-2 enquiry-label">
-                  Preferred timing <span className="font-normal normal-case">optional</span>
-                  <select
-                    name="preferredTiming"
-                    value={formData.preferredTiming}
-                    onChange={handleChange}
-                    className="enquiry-input h-12 w-full px-4 font-normal"
-                  >
-                    {timingOptions.map((option) => (
-                      <option key={option.value} value={option.value}>{option.label}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+              <details className="rounded-md border border-zinc-700 px-4" open={initialProduct ? true : undefined}>
+                <summary className="cursor-pointer py-3 text-sm font-semibold leading-6 text-[#e5c59f]">
+                  Model, property &amp; timing (optional)
+                </summary>
+                <div className="space-y-5 pb-5">
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="space-y-2 enquiry-label">
+                      Property type <span className="font-normal normal-case">optional</span>
+                      <select
+                        name="propertyType"
+                        value={formData.propertyType}
+                        onChange={handleChange}
+                        className="enquiry-input h-12 w-full px-4 font-normal"
+                      >
+                        {propertyOptions.map((option) => (
+                          <option key={option.value} value={option.value}>{option.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="space-y-2 enquiry-label">
+                      Preferred timing <span className="font-normal normal-case">optional</span>
+                      <select
+                        name="preferredTiming"
+                        value={formData.preferredTiming}
+                        onChange={handleChange}
+                        className="enquiry-input h-12 w-full px-4 font-normal"
+                      >
+                        {timingOptions.map((option) => (
+                          <option key={option.value} value={option.value}>{option.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+
+                  <label className="block space-y-2 enquiry-label">
+                    Preferred model <span className="enquiry-muted font-normal">optional</span>
+                    <input
+                      name="product"
+                      list="smart-lock-models"
+                      value={formData.product}
+                      onChange={handleChange}
+                      className="enquiry-input h-12 w-full px-4 font-normal"
+                      placeholder="e.g. Lockin X9, customer-supplied lock, or not sure"
+                    />
+                    <datalist id="smart-lock-models">
+                      <option value="Not sure – please recommend" />
+                      <option value="Customer-supplied smart lock" />
+                      <option value="Other brand smart lock (compatible model link)" />
+                      <option value="Philips lock" />
+                      <option value="Samsung lock" />
+                      <option value="Aqara lock" />
+                      <option value="Yale lock" />
+                      <option value="ORVIBO S2" />
+                      <option value="ORVIBO C1" />
+                      <option value="Lockin Veno Pro" />
+                      <option value="Lockin X9" />
+                      <option value="Lockin OLA Slim (single-side fingerprint)" />
+                      <option value="Lockin SV40" />
+                      <option value="Lockin S6 Max" />
+                      <option value="Lockin V5 Max" />
+                      <option value="Kaadas K70 SE" />
+                    </datalist>
+                  </label>
+                </div>
+              </details>
 
               <div key={formData.service} data-enquiry-service-fields data-enhanced={enhanced} className="space-y-5">
-              <label className="block space-y-2 enquiry-label">
-                Preferred model <span className="enquiry-muted font-normal">optional</span>
-                <input
-                  name="product"
-                  list="smart-lock-models"
-                  value={formData.product}
-                  onChange={handleChange}
-                  className="enquiry-input h-12 w-full px-4 font-normal"
-                  placeholder="e.g. Lockin X9, customer-supplied lock, or not sure"
-                />
-                <datalist id="smart-lock-models">
-                  <option value="Not sure – please recommend" />
-                  <option value="Customer-supplied smart lock" />
-                  <option value="Other brand smart lock (compatible model link)" />
-                  <option value="Philips lock" />
-                  <option value="Samsung lock" />
-                  <option value="Aqara lock" />
-                  <option value="Yale lock" />
-                  <option value="Lockin X9" />
-                  <option value="Lockin OLA Slim (single-side fingerprint)" />
-                  <option value="Lockin SV40" />
-                  <option value="Lockin S6 Max" />
-                  <option value="Lockin V5 Max" />
-                  <option value="Kaadas K70 SE" />
-                </datalist>
-              </label>
-
               <fieldset>
                 <legend className="enquiry-label">
                   Door photos <span className="enquiry-muted font-normal">recommended for a more accurate quote</span>
@@ -789,7 +799,7 @@ export function ContactForm({
                 Anything else? <span className="enquiry-muted font-normal">optional</span>
                 <textarea
                   name="message"
-                  rows={4}
+                  rows={2}
                   value={formData.message}
                   onChange={handleChange}
                   className="enquiry-input w-full resize-y p-4 font-normal"

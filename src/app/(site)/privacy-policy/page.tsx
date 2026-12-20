@@ -40,7 +40,7 @@ const sections = [
     title: "How we collect information",
     content: [
       "We collect information directly from you through our website enquiry form, SMS, email, social media messages, Meta lead forms, and conversations about a potential or confirmed installation.",
-      "Website analytics and advertising services may collect limited technical information through cookies or similar technologies when those services are enabled.",
+      "We load Google and Meta measurement tools and collect campaign identifiers only if you accept optional cookies. You can decline and still request a quote. We store your choice in your browser. Use Cookie settings in the footer to change it. Turning measurement off stops future tracking but does not erase data already sent.",
     ],
   },
   {
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
             This policy explains how we handle personal information when you visit our website,
             request a smart lock quote, or contact us about an installation.
           </p>
-          <p className="mt-4 text-sm text-zinc-400">Last updated: 30 August 2026</p>
+          <p className="mt-4 text-sm text-zinc-400">Last updated: 20 December 2026</p>
         </div>
       </header>
 

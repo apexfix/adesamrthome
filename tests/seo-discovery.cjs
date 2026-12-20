@@ -24,16 +24,21 @@
       assert.ok(homeHtml.includes(new URL(image).pathname), `Image absent from homepage: ${image}`);
       assert.equal((await page.request.head(base + new URL(image).pathname)).status(), 200);
     }
-    for (const route of ['/', '/gallery', '/contact']) {
-      assert.equal(entries.find(entry => entry.url === site + route).date, '2026-09-25');
+    assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);
+    for (const entry of entries) {
+      assert.ok(Number.isFinite(Date.parse(entry.date)), entry.url);
+      assert.ok(Date.parse(entry.date) <= Date.now(), entry.url);
     }
-    for (const route of ['/brands/lockin', '/products/lockin-veno-pro-smart-lock']) {
-      assert.equal(entries.find(entry => entry.url === site + route).date, '2026-10-28');
-    }
-    assert.equal(entries.find(entry => entry.url === `${site}/products`).date, '2026-11-16');
+    const dateOf = route => entries.find(entry => entry.url === site + route).date;
+    assert.ok(dateOf('/contact') >= '2026-12-20');
+    assert.ok(home.date >= dateOf('/contact'));
+    assert.ok(home.date >= dateOf('/products'));
+    assert.ok(dateOf('/gallery') >= '2026-11-24');
+    assert.ok(dateOf('/products') >= '2026-12-04');
+    assert.ok(dateOf('/products/lockin-veno-pro-smart-lock') >= dateOf('/products'));
     for (const slug of ['orvibo-c1-smart-lock-installation-adelaide', 'orvibo-s2-smart-lock-installation-adelaide']) {
       const entry = entries.find(item => item.url === `${site}/products/${slug}`);
-      assert.equal(entry.date, '2026-11-16');
+      assert.ok(entry.date >= dateOf('/products'));
       assert.equal(entry.images.length, slug.startsWith('orvibo-c1') ? 8 : 6);
       assert.ok(entry.images[0].includes(slug.startsWith('orvibo-c1') ? 'orvibo-c1-official-pair.png' : 'orvibo-s2-official-pair.png'));
       for (const image of entry.images) {
@@ -59,7 +64,7 @@
         const doc = new DOMParser().parseFromString(html, 'text/html');
         return { title: doc.title, canonical: doc.querySelector('link[rel="canonical"]')?.href, robots: doc.querySelector('meta[name="robots"]')?.content };
       }, await response.text());
-      assert.equal(metadata.title, 'Smart Lock Installation Quote Adelaide | ADE Smart Home');
+      assert.equal(metadata.title, 'Contact & Free Smart Lock Quote Adelaide | ADE Smart Home');
       assert.equal(metadata.canonical, `${site}/contact`);
       assert.equal(metadata.robots?.includes('noindex') || false, Boolean(query));
     }

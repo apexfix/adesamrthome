@@ -110,7 +110,7 @@ export default async function Home() {
   return (
     <main className="flex flex-col bg-black">
       <section className="home-hero relative overflow-hidden border-b border-zinc-900/50">
-        <HeroCarousel />
+        <HeroCarousel products={products} />
       </section>
 
       <HardJobs />
@@ -136,7 +136,12 @@ export default async function Home() {
           <RevealGroup className="product-rail -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
             {featuredLocks.map((product) => (
               <div key={product.id} className="flex w-[78%] shrink-0 snap-start sm:w-auto [&>a]:w-full">
-                <ProductCard product={product} />
+                <ProductCard
+                  product={product}
+                  imageSizes={product.kind === "service"
+                    ? "(max-width: 639px) 52vw, (max-width: 1279px) 36vw, 250px"
+                    : "(max-width: 639px) 76vw, (max-width: 1279px) 50vw, 350px"}
+                />
               </div>
             ))}
           </RevealGroup>

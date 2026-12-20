@@ -182,7 +182,7 @@ export function Header({ productNavigation }: { productNavigation: ProductNaviga
       <Suspense fallback={null}><NavigationLocation onChange={onLocationChange} /></Suspense>
       <a href="#site-content" className="skip-link">Skip to content</a>
       <div className="header-surface">
-        <Link href="/" onClick={closeMenus} className="header-brand flex min-w-0 items-center" aria-label="ADE Smart Home home">
+        <Link href="/" onClick={closeMenus} className="header-brand flex min-w-0 items-center">
           <Image src="/img/logo.png" alt="" width={44} height={44} className="header-brand-logo object-contain" />
           <span className="header-brand-copy flex min-w-0 flex-col">
             <span className="text-sm font-bold sm:text-base">ADE SMART HOME</span>{" "}

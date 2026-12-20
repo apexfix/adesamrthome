@@ -2,9 +2,10 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   captureLeadAttribution,
+  CONSENT_KEY, clearAttribution, readConsent, saveConsent, type Consent,
   trackEvent,
   trackMetaPageView,
 } from "@/lib/analytics";
@@ -22,7 +23,93 @@ function getLinkLabel(link: HTMLAnchorElement): string {
     .slice(0, 100);
 }
 
+const configured = Boolean(primaryGoogleTagId || metaPixelId);
+const settingsEvent = "ade-cookie-settings";
+
+export function CookieSettings() {
+  return configured ? (
+    <button type="button" className="cursor-pointer underline" onClick={() => window.dispatchEvent(new Event(settingsEvent))}>
+      Cookie settings
+    </button>
+  ) : null;
+}
+
 export function SiteAnalytics() {
+  const [choice, setChoice] = useState<Consent | null | undefined>(undefined);
+  const [editing, setEditing] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!configured) return;
+    function sync() {
+      const next = readConsent();
+      setChoice(next);
+      if (next !== "accepted") clearAttribution();
+      for (const id of googleTagIds) {
+        Reflect.set(window, "ga-disable-" + id, next !== "accepted");
+      }
+      window.fbq?.("consent", next === "accepted" ? "grant" : "revoke");
+      window.gtag?.("consent", "update", {
+        analytics_storage: next === "accepted" ? "granted" : "denied",
+        ad_storage: next === "accepted" ? "granted" : "denied",
+        ad_user_data: next === "accepted" ? "granted" : "denied",
+        ad_personalization: next === "accepted" ? "granted" : "denied",
+      });
+    }
+    function update(event: StorageEvent) {
+      if (event.key === CONSENT_KEY || event.key === null) sync();
+    }
+    function edit() {
+      trigger.current = document.activeElement as HTMLElement;
+      setEditing(true);
+    }
+    sync();
+    window.addEventListener(settingsEvent, edit);
+    window.addEventListener("storage", update);
+    window.addEventListener("ade-choice", sync);
+    return () => {
+      window.removeEventListener(settingsEvent, edit);
+      window.removeEventListener("storage", update);
+      window.removeEventListener("ade-choice", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (editing) panel.current?.focus();
+  }, [editing]);
+
+  function choose(value: Consent) {
+    saveConsent(value);
+    window.dispatchEvent(new Event("ade-choice"));
+    setEditing(false);
+    trigger.current?.focus();
+    trigger.current = null;
+  }
+
+  return (
+    <>
+      {(choice === null || editing) && (
+        <section ref={panel} tabIndex={-1} aria-label="Cookie settings"
+          className="cookie-panel fixed bottom-[var(--mobile-contact-clearance)] left-3 right-3 z-[80] max-h-[55dvh] max-w-md overflow-auto rounded-xl border border-zinc-600 bg-zinc-950 p-4 text-sm leading-5 text-white shadow-xl md:bottom-5 md:left-auto md:right-5">
+          <p>Allow Google and Meta cookies for analytics and ads?{" "}
+            <a className="underline" href="/privacy-policy">Privacy policy</a>
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {(["declined", "accepted"] as const).map(value => (
+              <button key={value} type="button" aria-pressed={choice === value}
+                className="min-h-11 cursor-pointer rounded-md border border-[#d9b98f] font-semibold hover:bg-zinc-800 aria-pressed:bg-zinc-800"
+                onClick={() => choose(value)}>{value === "accepted" ? "Accept" : "Decline"}</button>
+            ))}
+          </div>
+        </section>
+      )}
+      {choice === "accepted" && <TrackingTags />}
+    </>
+  );
+}
+
+function TrackingTags() {
   const pathname = usePathname();
   const isFirstPageView = useRef(true);
 
@@ -66,7 +153,7 @@ export function SiteAnalytics() {
 
         if (
           destination.origin === window.location.origin &&
-          destination.pathname === "/contact"
+          (destination.pathname === "/contact" || destination.hash === "#quote")
         ) {
           trackEvent("quote_click", {
             ...commonParameters,
@@ -108,17 +195,15 @@ export function SiteAnalytics() {
     trackMetaPageView();
   }, [pathname]);
 
-  if (!primaryGoogleTagId && !metaPixelId) return null;
-
   return (
     <>
       {primaryGoogleTagId && (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${primaryGoogleTagId}`}
-            strategy="lazyOnload"
+            strategy="afterInteractive"
           />
-          <Script id="google-analytics" strategy="lazyOnload">
+          <Script id="google-analytics" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
@@ -135,7 +220,7 @@ export function SiteAnalytics() {
         </>
       )}
       {metaPixelId && (
-        <Script id="meta-pixel" strategy="lazyOnload">
+        <Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

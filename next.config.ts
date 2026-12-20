@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
 
+import { execFileSync } from "node:child_process";
+
+// Read dates at build time only. A shallow checkout boundary is not a content edit.
+function modified(...paths: string[]) {
+  try {
+    return execFileSync("git", ["--literal-pathspecs", "log", "-1", "--min-parents=1",
+      "--format=%as", "--", ...paths], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
+}
+
+const site = "src/app/(site)";
 const nextConfig: NextConfig = {
+  env: {
+    SITEMAP_HOME_DATE: modified(site + "/page.tsx", "src/components/HeroCarousel.tsx", "src/components/HardJobs.tsx"),
+    SITEMAP_CONTACT_DATE: modified(site + "/contact/page.tsx", "src/components/ContactForm.tsx"),
+    SITEMAP_CATALOGUE_DATE: modified("src/lib/localProducts.ts", site + "/products", "src/lib/productPricing.ts"),
+    SITEMAP_GALLERY_DATE: modified(site + "/gallery", "src/lib/installationProjects.ts"),
+    SITEMAP_POLICY_DATE: modified(site + "/privacy-policy"),
+    SITEMAP_WARRANTY_DATE: modified(site + "/delivery-and-returns"),
+    SITEMAP_BLOG_DATE: modified(site + "/blog", "content/posts"),
+  },
   poweredByHeader: false,
   // Keep a consistent 404 document for unknown routes.
   experimental: { globalNotFound: true },
@@ -51,6 +73,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 560],
     minimumCacheTTL: 86400,
     qualities: [65, 75],
     remotePatterns: [

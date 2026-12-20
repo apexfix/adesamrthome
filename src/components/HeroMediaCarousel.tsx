@@ -16,8 +16,8 @@ function SlideImage({ slide, index, active, onReady }: { slide: HeroSlide; index
     <div className="hero-slide" data-active={active} aria-hidden={!active} inert={!active}>
       {!fallbackFailed && <Image
         src={failed ? fallbackImage : slide.src} alt={failed ? "Modern home exterior" : slide.alt}
-        fill sizes="(min-width: 1024px) 55vw, 100vw" quality={75}
-        preload={index === 0} fetchPriority={index === 0 ? undefined : "low"} loading={index === 0 ? undefined : "eager"}
+        fill sizes={slide.sizes ?? "(min-width: 1024px) 55vw, 100vw"} quality={75}
+        fetchPriority={index === 0 ? "high" : "low"} loading="eager"
         className="hero-slide-image" onLoad={() => onReady(index)}
         onError={() => { if (failed || slide.src === fallbackImage) { setFallbackFailed(true); onReady(index); } else setFailed(true); }}
       />}

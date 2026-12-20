@@ -3,30 +3,45 @@ import { ArrowRight, Check, MessageSquareText, Star, Tag } from "lucide-react";
 import { INSTALL_ONLY_PRICES, PACKAGE_FROM_PRICE, businessInfo, smsHref } from "@/lib/seoData";
 import { HeroMediaCarousel } from "@/components/HeroMediaCarousel";
 import type { HeroSlide } from "@/lib/heroCarousel";
+import { getOptionalPrice } from "@/lib/productPricing";
+import type { Product } from "@/types";
 
-const slides: HeroSlide[] = [
-  {
-    id: "v5max", title: "Lockin V5 MAX",
-    description: "A$1,350 with standard installation.",
-    href: "/products/lockin-v5-max-smart-lock",
-    src: "/img/hero/lockin-v5max-composition-v1.webp",
-    alt: "Lockin V5 MAX black smart lock product composition",
-  },
-  {
-    id: "x9", title: "Lockin X9",
-    description: "A$699 with standard installation.",
-    href: "/products/lockin-x9-smart-lock",
-    src: "/img/hero/lockin-x9-composition-v1.webp",
-    alt: "Lockin X9 black smart lock front and rear product composition",
-  },
-];
+export function HeroCarousel({ products }: { products: Product[] }) {
+  function installedPrice(slug: string) {
+    const product = products.find(item => item.slug === slug);
+    const price = product && getOptionalPrice(product, product.prices?.price, true);
+    return price ? `A$${price} with standard installation.` : "Ask for an installed quote.";
+  }
 
-export function HeroCarousel() {
+  const slides: HeroSlide[] = [
+    {
+      id: "v5max", title: "Lockin V5 MAX",
+      description: installedPrice("lockin-v5-max-smart-lock"),
+      href: "/products/lockin-v5-max-smart-lock",
+      src: "/img/hero/lockin-v5max-composition-v1.webp",
+      alt: "Lockin V5 MAX black smart lock product composition",
+    },
+    {
+      id: "x9", title: "Lockin X9",
+      description: installedPrice("lockin-x9-smart-lock"),
+      href: "/products/lockin-x9-smart-lock",
+      src: "/img/hero/lockin-x9-composition-v1.webp",
+      alt: "Lockin X9 black smart lock front and rear product composition",
+    },
+    {
+      id: "installed", title: "See a V5 Max fitted in Adelaide",
+      description: "How we fitted the lock to a 63 mm timber door.",
+      href: "/blog/lockin-v5-max-63mm-timber-door-adelaide",
+      src: "/img/installations/lockin-v5-max-63mm-timber-door-adelaide/lockin-v5-max-black-63mm-timber-door.webp",
+      sizes: "(max-width: 639px) 165px, (max-width: 1023px) 225px, 440px",
+      alt: "Black Lockin V5 Max installed on a 63 mm timber door in Adelaide",
+    },
+  ];
   return (
     <HeroMediaCarousel slides={slides}>
       <div className="hero-intro">
         <h1>Smart lock supply + install{" "}<span>in Adelaide, from ${PACKAGE_FROM_PRICE}</span></h1>
-        <p className="hero-description">One price covers the lock, professional fitting and setup. Already bought one? We fit the locks other installers turn down: imported models, odd lock bodies, doors with an old cut-out.</p>
+        <p className="hero-description">Includes the lock, fitting and setup. Already bought one? We fit imported locks and work with tricky door cut-outs.</p>
         <ul className="hero-promises">
           <li><Check size={16} aria-hidden="true" /><span>Free remote door check from your photos</span></li>
           <li><Check size={16} aria-hidden="true" /><span>No deposit or upfront payment</span></li>
