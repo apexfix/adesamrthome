@@ -15,6 +15,7 @@ function modified(...paths: string[]) {
 const site = "src/app/(site)";
 const nextConfig: NextConfig = {
   env: {
+    SITEMAP_SUPPLY_DATE: modified(site + "/smart-lock-supply-installation-adelaide"),
     SITEMAP_HOME_DATE: modified(site + "/page.tsx", "src/components/HeroCarousel.tsx", "src/components/HardJobs.tsx"),
     SITEMAP_CONTACT_DATE: modified(site + "/contact/page.tsx", "src/components/ContactForm.tsx"),
     SITEMAP_CATALOGUE_DATE: modified("src/lib/localProducts.ts", site + "/products", "src/lib/productPricing.ts"),

@@ -17,21 +17,151 @@ import {
 import { ContactForm } from "@/components/ContactForm";
 import { InstallationInclusions } from "@/components/InstallationInclusions";
 import {
+  INSTALL_ONLY_PRICES,
   businessInfo,
   siteUrl,
 } from "@/lib/seoData";
 
+import { localProducts } from "@/lib/localProducts";
+import { getOptionalPrice } from "@/lib/productPricing";
+import type { Product } from "@/types";
+
 const pageUrl = `${siteUrl}/smart-lock-supply-installation-adelaide`;
 
+const featured = [
+  {
+    name: "Lockin X9",
+    brand: "Lockin",
+    slug: "lockin-x9-smart-lock",
+    label: "Everyday value",
+    bestFor: "Simple, reliable keyless entry",
+    image: "/img/products/lockin-x9/real-install-02.jpg",
+    imageAlt: "Lockin X9 smart lock installed on an Adelaide door",
+    inclusionText: "Lock + standard installation + 2-year local warranty",
+    warrantyText: "2 years hardware",
+    features: ["Fingerprint", "PIN and NFC", "App and Bluetooth", "Physical backup key"],
+  },
+  {
+    name: "Lockin SV40",
+    brand: "Lockin",
+    slug: "lockin-sv40-smart-lock",
+    label: "Popular upgrade",
+    bestFor: "Fast finger-vein access",
+    image: "/img/products/lockin-sv40/real-install-03.jpg",
+    imageAlt: "Lockin SV40 smart lock installed on an Adelaide door",
+    inclusionText: "Lock + standard installation + local product support",
+    warrantyText: "2 years hardware",
+    features: ["Finger-vein recognition", "Push-pull design", "PIN, NFC and app", "Auto-lock convenience"],
+  },
+  {
+    name: "Lockin OLA Slim",
+    brand: "Lockin",
+    slug: "lockin-ola-slim-smart-lock",
+    label: "Narrow-frame option",
+    bestFor: "Keyless entry on compatible narrow-frame doors",
+    image: "/img/products/lockin-ola-slim/product/ola-slim-single-side.png",
+    imageAlt: "Lockin OLA Slim single-side fingerprint smart lock in black",
+    imageFit: "contain",
+    inclusionText: "Lock + standard installation + local product support",
+    warrantyText: "2 years hardware",
+    features: ["Exterior fingerprint", "PIN and temporary codes", "Compatible NFC cards", "Bluetooth app access"],
+  },
+  {
+    name: "Lockin S6 Max",
+    brand: "Lockin",
+    slug: "lockin-s6-max-smart-lock",
+    label: "Advanced security",
+    bestFor: "Face ID and front-door video",
+    image: "/img/products/lockin-s6-max/real-install-04.jpg",
+    imageAlt: "Lockin S6 Max smart lock installed on an Adelaide door",
+    inclusionText: "Lock + standard installation + 2-year local warranty",
+    warrantyText: "2 years hardware",
+    features: ["3D face recognition", "Finger-vein access", "Dual cameras", "Remote video calling"],
+  },
+  {
+    name: "Lockin V5 Max",
+    brand: "Lockin",
+    slug: "lockin-v5-max-smart-lock",
+    label: "Flagship choice",
+    bestFor: "Premium biometrics and HomeKit",
+    image: "/img/products/lockin-v5-max/real-install-04.jpg",
+    imageAlt: "Lockin V5 Max smart lock installed on an Adelaide door",
+    inclusionText: "Lock + standard installation + 2-year local warranty",
+    warrantyText: "2 years hardware",
+    features: ["Palm-vein recognition", "3D Face ID", "2K video doorbell", "Apple HomeKit"],
+  },
+  {
+    name: "Kaadas K70 SE",
+    brand: "Kaadas",
+    slug: "kaadas-k70-se-smart-lock",
+    label: "Kaadas flagship",
+    bestFor: "Face ID, integrated Wi-Fi and indoor display",
+    image: "/img/products/kaadas-k70-se/product/kaadas-k70-se-product-01.png",
+    imageAlt: "Kaadas K70 SE exterior and interior smart lock panels",
+    imageFit: "contain",
+    inclusionText: "Lock + standard installation + local product support",
+    warrantyText: "2 years hardware",
+    features: ["3D face recognition", "FPC fingerprint sensor", "Integrated 2.4 GHz Wi-Fi", "4.94-inch indoor display"],
+  },
+  {
+    name: "ORVIBO S2",
+    brand: "ORVIBO",
+    slug: "orvibo-s2-smart-lock-installation-adelaide",
+    label: "Gold lever",
+    bestFor: "Slim black panels with gold handles",
+    imageFit: "contain",
+    inclusionText: "Lock + standard installation + local product support",
+    warrantyText: "2 years hardware",
+    features: ["Fingerprint and PIN", "Card access", "Mechanical backup key"],
+  },
+  {
+    name: "ORVIBO C1",
+    brand: "ORVIBO",
+    slug: "orvibo-c1-smart-lock-installation-adelaide",
+    label: "Black lever",
+    bestFor: "Straight lever with a touch keypad",
+    imageFit: "contain",
+    inclusionText: "Lock + standard installation + local product support",
+    warrantyText: "2 years hardware",
+    features: ["Fingerprint and PIN", "Card access", "Straight lever handle"],
+  },
+  {
+    name: "Lockin Veno Pro",
+    brand: "Lockin",
+    slug: "lockin-veno-pro-smart-lock",
+    label: "Video doorbell",
+    bestFor: "See visitors and unlock with your palm",
+    imageFit: "contain",
+    inclusionText: "Lock + standard installation + local product support",
+    warrantyText: "2 years hardware",
+    features: ["Palm vein and fingerprint", "2K video doorbell", "32 GB local storage"],
+  },
+];
+
+// Match the installed price, including models also offered as lock-only.
+const packages = featured.map(item => {
+  const product: Product | undefined = localProducts.find(entry => entry.slug === item.slug);
+  if (!product) throw new Error(`Missing package: ${item.slug}`);
+  const amount = product.price_includes_installation === false ? product.installed_price : product.prices?.price;
+  const price = getOptionalPrice(product, amount);
+  const cover = product.images?.[0];
+  const image = item.image ?? cover?.src;
+  if (!price || !image) throw new Error(`Incomplete package: ${item.slug}`);
+  return { ...item, image, imageAlt: item.imageAlt ?? cover?.alt ?? item.name, price: Number(price) };
+}).sort((a, b) => a.price - b.price);
+
+const fromPrice = packages[0].price;
+const { compact, mortise } = INSTALL_ONLY_PRICES;
+
 export const metadata: Metadata = {
-  title: "Smart Locks Supplied & Installed Adelaide",
+  title: `Smart Locks Adelaide | Installed from $${fromPrice}`,
   description:
-    "Compare Lockin and Kaadas smart locks supplied and installed in Adelaide from $699. Clear package pricing, a free door compatibility check and local support.",
+    `Compare ORVIBO, Lockin and Kaadas smart locks from $${fromPrice} with standard Adelaide installation. Send door photos for a free fit check before booking.`,
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Smart Locks Supplied & Installed in Adelaide",
     description:
-      "Compare installed-price Lockin and Kaadas smart lock packages from $699, with a free door compatibility check before booking.",
+      `Compare ORVIBO, Lockin and Kaadas smart lock packages from $${fromPrice}, with a free door compatibility check before booking.`,
     url: pageUrl,
     siteName: "ADE Smart Home",
     images: [
@@ -47,129 +177,46 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smart Locks Supplied & Installed Adelaide",
+    title: `Smart Locks Adelaide | Installed from $${fromPrice}`,
     description:
-      "Installed-price smart lock options from $699 with an Adelaide door compatibility check.",
+      `Installed-price smart lock options from $${fromPrice} with an Adelaide door compatibility check.`,
     images: ["/img/products/lockin-sv40/real-install-03.jpg"],
   },
 };
 
-const packages = [
-  {
-    name: "Lockin X9",
-    brand: "Lockin",
-    slug: "lockin-x9-smart-lock",
-    price: 699,
-    label: "Everyday value",
-    bestFor: "Simple, reliable keyless entry",
-    image: "/img/products/lockin-x9/real-install-02.jpg",
-    imageAlt: "Lockin X9 smart lock installed on an Adelaide door",
-    inclusionText: "Lock + standard installation + 2-year local warranty",
-    warrantyText: "2 years hardware",
-    features: ["Fingerprint", "PIN and NFC", "App and Bluetooth", "Physical backup key"],
-  },
-  {
-    name: "Lockin SV40",
-    brand: "Lockin",
-    slug: "lockin-sv40-smart-lock",
-    price: 799,
-    label: "Popular upgrade",
-    bestFor: "Fast finger-vein access",
-    image: "/img/products/lockin-sv40/real-install-03.jpg",
-    imageAlt: "Lockin SV40 smart lock installed on an Adelaide door",
-    inclusionText: "Lock + standard installation + local product support",
-    warrantyText: "2 years hardware",
-    features: ["Finger-vein recognition", "Push-pull design", "PIN, NFC and app", "Auto-lock convenience"],
-  },
-  {
-    name: "Lockin OLA Slim",
-    brand: "Lockin",
-    slug: "lockin-ola-slim-smart-lock",
-    price: 899,
-    label: "Narrow-frame option",
-    bestFor: "Keyless entry on compatible narrow-frame doors",
-    image: "/img/products/lockin-ola-slim/product/ola-slim-single-side.png",
-    imageAlt: "Lockin OLA Slim single-side fingerprint smart lock in black",
-    imageFit: "contain",
-    inclusionText: "Lock + standard installation + local product support",
-    warrantyText: "2 years hardware",
-    features: ["Exterior fingerprint", "PIN and temporary codes", "Compatible NFC cards", "Bluetooth app access"],
-  },
-  {
-    name: "Lockin S6 Max",
-    brand: "Lockin",
-    slug: "lockin-s6-max-smart-lock",
-    price: 1199,
-    label: "Advanced security",
-    bestFor: "Face ID and front-door video",
-    image: "/img/products/lockin-s6-max/real-install-04.jpg",
-    imageAlt: "Lockin S6 Max smart lock installed on an Adelaide door",
-    inclusionText: "Lock + standard installation + 2-year local warranty",
-    warrantyText: "2 years hardware",
-    features: ["3D face recognition", "Finger-vein access", "Dual cameras", "Remote video calling"],
-  },
-  {
-    name: "Lockin V5 Max",
-    brand: "Lockin",
-    slug: "lockin-v5-max-smart-lock",
-    price: 1350,
-    label: "Flagship choice",
-    bestFor: "Premium biometrics and HomeKit",
-    image: "/img/products/lockin-v5-max/real-install-04.jpg",
-    imageAlt: "Lockin V5 Max smart lock installed on an Adelaide door",
-    inclusionText: "Lock + standard installation + 2-year local warranty",
-    warrantyText: "2 years hardware",
-    features: ["Palm-vein recognition", "3D Face ID", "2K video doorbell", "Apple HomeKit"],
-  },
-  {
-    name: "Kaadas K70 SE",
-    brand: "Kaadas",
-    slug: "kaadas-k70-se-smart-lock",
-    price: 1499,
-    label: "Kaadas flagship",
-    bestFor: "Face ID, integrated Wi-Fi and indoor display",
-    image: "/img/products/kaadas-k70-se/product/kaadas-k70-se-product-01.png",
-    imageAlt: "Kaadas K70 SE exterior and interior smart lock panels",
-    imageFit: "contain",
-    inclusionText: "Lock + standard installation + local product support",
-    warrantyText: "2 years hardware",
-    features: ["3D face recognition", "FPC fingerprint sensor", "Integrated 2.4 GHz Wi-Fi", "4.94-inch indoor display"],
-  },
-];
-
 const priorities = [
   {
     icon: Fingerprint,
-    title: "Best value",
-    choice: "Lockin X9 · $699 all-inclusive",
+    title: "Everyday keyless entry",
+    choice: "Lockin X9",
     detail:
       "Includes the Lockin X9, standard installation and a 2-year local warranty. A practical choice for fingerprint, PIN, NFC and app access.",
   },
   {
     icon: Smartphone,
     title: "Fast family access",
-    choice: "Lockin SV40 · $799 all-inclusive",
+    choice: "Lockin SV40",
     detail:
       "Includes the Lockin SV40, standard installation and a two-year hardware warranty from activation. Finger-vein recognition and a push-pull body make entry quick and simple.",
   },
   {
     icon: ScanFace,
     title: "Face recognition",
-    choice: "Lockin S6 Max · $1199 all-inclusive",
+    choice: "Lockin S6 Max",
     detail:
       "Includes the Lockin S6 Max, standard installation and a 2-year local warranty. It combines 3D Face ID, finger-vein access and dual cameras.",
   },
   {
     icon: Camera,
     title: "Premium connected entry",
-    choice: "Lockin V5 Max · $1350 all-inclusive",
+    choice: "Lockin V5 Max",
     detail:
       "Includes the Lockin V5 Max, standard installation and a 2-year local warranty. Palm vein, 3D Face ID, a 2K video doorbell and Apple HomeKit.",
   },
   {
     icon: Wifi,
     title: "Integrated Wi-Fi",
-    choice: "Kaadas K70 SE · $1499 installed",
+    choice: "Kaadas K70 SE",
     detail:
       "Includes the Kaadas K70 SE and standard installation. It combines 3D face recognition, FPC fingerprint access, an HD camera and a 4.94-inch indoor display.",
   },
@@ -189,7 +236,7 @@ const faqs = [
   {
     question: "Which smart lock is best if I do not need a camera?",
     answer:
-      "The Lockin X9 is the lowest-priced everyday option, while the SV40 adds finger-vein recognition and a push-pull design. Both provide multiple keyless access methods without moving into a full camera lock.",
+      "Consider the ORVIBO S2 or C1 for fingerprint and PIN access. The Lockin X9 also offers NFC, while the SV40 adds finger-vein recognition and a push-pull design. Send a photo of the existing lock so we can check the fit.",
   },
   {
     question: "Can you install a smart lock I bought from another seller?",
@@ -348,13 +395,11 @@ export default function SupplyInstallationPage() {
             <span className="block text-[#d9b98f]">and Installed in Adelaide</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-200 md:text-lg">
-            Supply-and-install packages start at $699. Already bought a compatible smart lock?
-            Installation-only service is $200 for smaller locks and $350 for larger locks,
-            subject to a door compatibility check. Every supply-and-install package includes the
-            lock and standard installation, with warranty and support terms shown by model.
+            From ${fromPrice} for the lock, standard Adelaide installation and setup.
+            Send door photos for a free fit check. We confirm the price before you book.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="#packages"
               className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#d9b98f] px-6 text-sm font-bold text-black transition-colors hover:bg-white"
@@ -370,10 +415,10 @@ export default function SupplyInstallationPage() {
               <DoorOpen className="h-4 w-4" aria-hidden="true" />
             </Link>{" "}
             <Link
-              href="#installation-only"
+              href="/smart-lock-installation-only-adelaide"
               className="inline-flex min-h-12 items-center justify-center gap-2 px-4 text-sm font-bold text-white hover:text-[#d9b98f]"
             >
-              Already bought a lock?
+              Already bought a lock? Fitting from ${compact}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>{" "}
             <a
@@ -381,17 +426,17 @@ export default function SupplyInstallationPage() {
               className="inline-flex min-h-12 items-center justify-center gap-2 px-4 text-sm font-bold text-white hover:text-[#d9b98f]"
             >
               <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-              Text us
+              Text {businessInfo.phoneDisplay}
             </a>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-xs text-zinc-200">
             {[
-              "Supply + install from $699",
+              `Supply + install from $${fromPrice}`,
               "Lock + standard installation",
-              "Lockin and Kaadas options",
-              "Small lock installation $200",
-              "Large lock installation $350",
+              "ORVIBO, Lockin and Kaadas",
+              `Compact lock fitting $${compact}`,
+              `Standard 6068 fitting $${mortise}`,
             ].map(
               (item) => (
                 <span key={item} className="inline-flex items-center gap-2">
@@ -410,7 +455,7 @@ export default function SupplyInstallationPage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d9b98f]">
               Installed-price range
             </p>
-            <h2 className="mt-3 text-3xl font-black md:text-5xl">Choose the level that fits your home</h2>
+            <h2 className="mt-3 text-3xl font-black md:text-5xl">Compare installed smart lock prices</h2>
             <p className="mt-5 text-base leading-7 text-zinc-300">
               Every displayed package price includes the selected smart lock and standard Adelaide
               installation. It is not an installation-only fee. Warranty and support terms are
@@ -426,7 +471,6 @@ export default function SupplyInstallationPage() {
                     src={item.image}
                     alt={item.imageAlt}
                     fill
-                    unoptimized
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className={item.imageFit === "contain" ? "object-contain p-5" : "object-cover"}
                   />
@@ -440,7 +484,7 @@ export default function SupplyInstallationPage() {
                   <p className="mt-5 text-3xl font-black text-white">
                     ${item.price}
                     <span className="ml-2 text-xs font-semibold uppercase text-zinc-400">
-                      all-inclusive
+                      installed
                     </span>
                   </p>
                   <p className="mt-2 text-xs font-medium leading-5 text-zinc-300">
@@ -455,8 +499,14 @@ export default function SupplyInstallationPage() {
                     ))}
                   </ul>
                   <Link
+                    href={`/contact?service=supply-install&product=${encodeURIComponent(item.name)}#quote`}
+                    className="mt-7 inline-flex min-h-12 items-center justify-center bg-[#d9b98f] px-4 text-sm font-bold text-black hover:bg-white"
+                  >
+                    Get a quote for {item.name}
+                  </Link>
+                  <Link
                     href={`/products/${item.slug}`}
-                    className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 border border-zinc-600 px-4 text-sm font-bold transition-colors hover:bg-zinc-800 hover:text-white"
+                    className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 border border-zinc-600 px-4 text-sm font-bold transition-colors hover:bg-zinc-800 hover:text-white"
                   >
                     View {item.name}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -489,7 +539,7 @@ export default function SupplyInstallationPage() {
                 <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#d9b98f]">
                   {title}
                 </p>
-                <h3 className="mt-3 text-lg font-black">{choice}</h3>
+                <h3 className="mt-3 text-lg font-black">{choice} · ${packages.find(item => item.name === choice)?.price} installed</h3>
                 <p className="mt-3 text-sm leading-6 text-zinc-300">{detail}</p>
               </article>
             ))}
@@ -511,11 +561,11 @@ export default function SupplyInstallationPage() {
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-300">
               Bought a Lockin, Philips, Aqara, Yale, Eufy or another smart lock elsewhere? Send
-              the exact model listing and clear photos of your door. Small smart lock installation
-              is $200 and large smart lock installation is $350, subject to a compatibility check.
+              the exact model listing and clear photos of your door. Compact lock fitting
+              is ${compact} and full-size standard 6068 mortise fitting is ${mortise}, subject to a compatibility check.
               We confirm the installation scope before booking.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/smart-lock-installation-only-adelaide"
                 className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#d9b98f] px-6 text-sm font-bold text-black transition-colors hover:bg-white"
@@ -528,7 +578,7 @@ export default function SupplyInstallationPage() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 border border-zinc-600 px-6 text-sm font-bold text-white transition-colors hover:bg-zinc-800"
               >
                 <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-                Text us
+                Text {businessInfo.phoneDisplay}
               </a>
             </div>
           </div>
@@ -549,7 +599,7 @@ export default function SupplyInstallationPage() {
               ],
               [
                 "Clear installation pricing",
-                "Small locks are $200; large locks are $350 after the compatibility review.",
+                `Compact locks cost $${compact} to fit. Standard full-size 6068 mortise fitting costs $${mortise} after a door check.`,
               ],
             ].map(([title, detail]) => (
               <article key={title} className="bg-zinc-950 p-6">

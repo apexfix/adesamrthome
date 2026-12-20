@@ -57,6 +57,9 @@ export function contactValidationError(phone: string, email: string): string | n
 
 // Only fixed catalogue identifiers may leave the enquiry form through analytics.
 const productAliases: Record<string, string[]> = {
+  "orvibo-s2-smart-lock-installation-adelaide": ["ORVIBO S2", "ORVIBO Smart Lock S2 with Adelaide Installation"],
+  "orvibo-c1-smart-lock-installation-adelaide": ["ORVIBO C1", "ORVIBO Smart Lock C1 with Adelaide Installation"],
+  "lockin-veno-pro-smart-lock": ["Lockin Veno Pro", "Lockin Veno Pro Smart Lock"],
   "lockin-x9-smart-lock": ["Lockin X9", "Lockin X9 Smart Lock"],
   "lockin-v5-max-smart-lock": ["Lockin V5 Max", "Lockin V5 Max Smart Lock"],
   "lockin-s6-max-smart-lock": ["Lockin S6 Max", "Lockin S6 Max Smart Lock"],

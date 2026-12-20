@@ -11,7 +11,6 @@ import { localProducts } from "@/lib/localProducts";
 import type { ProductNavigationRoutes } from "@/lib/navigation";
 import {
   BUSINESS_HOURS,
-  GOOGLE_BUSINESS_URL,
   INSTALL_ONLY_PRICES,
   PACKAGE_FROM_PRICE,
   SERVICE_AREA_LABEL,
@@ -70,7 +69,6 @@ export const localBusinessSchema = {
     areaServed: "AU-SA",
     description: "Text messages (SMS) and email only. We do not take phone calls.",
   },
-  hasMap: GOOGLE_BUSINESS_URL,
   knowsAbout: coreServices,
   knowsLanguage: ["en-AU"],
   makesOffer: [
@@ -97,7 +95,7 @@ export const localBusinessSchema = {
     },
   ],
   additionalProperty: [{ "@type": "PropertyValue", name: "Warranty", value: WARRANTY_SUMMARY }],
-  sameAs: [GOOGLE_BUSINESS_URL, ...socialProfiles],
+  sameAs: socialProfiles,
 };
 
 const websiteSchema = {

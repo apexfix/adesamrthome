@@ -2,7 +2,6 @@ import { getProducts } from "@/lib/api";
 import { ProductCard } from "@/components/ProductCard";
 import { RevealGroup } from "@/components/RevealGroup";
 import { HeroCarousel } from "@/components/HeroCarousel";
-import { GoogleReviews } from "@/components/GoogleReviews";
 import { ContactForm } from "@/components/ContactForm";
 import { FAQSection } from "@/components/FAQSection";
 import { ServicePathways } from "@/components/ServicePathways";
@@ -170,7 +169,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-      <GoogleReviews />
       <InstallationInclusions quoteHref="#quote" />
       <AudiencePathways />
       <FAQSection quoteHref="#quote" />

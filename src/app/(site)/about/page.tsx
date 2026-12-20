@@ -169,8 +169,7 @@ export default function AboutPage() {
             <h2 id="installer-title" className="text-3xl font-black">Who installs your lock</h2>
             <p className="mt-4 leading-8 text-zinc-300">
               {INSTALLER.name} is the {INSTALLER.role.toLowerCase()} you will meet on the day: the same person who checks
-              your door photos, fits the lock, sets it up with you and cleans up afterwards. Customers mention{" "}
-              {INSTALLER.name} by name in our Google reviews for explaining the models patiently and leaving the doorway clean.
+              your door photos, fits the lock, sets it up with you and cleans up afterwards.
             </p>
             {credentials.length > 0 && (
               <ul className="mt-6 space-y-2 text-sm text-zinc-300">

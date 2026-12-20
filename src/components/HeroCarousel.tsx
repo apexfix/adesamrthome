@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, MessageSquareText, Star, Tag } from "lucide-react";
+import { ArrowRight, Check, MessageSquareText, Images, Tag } from "lucide-react";
 import { INSTALL_ONLY_PRICES, PACKAGE_FROM_PRICE, businessInfo, smsHref } from "@/lib/seoData";
 import { HeroMediaCarousel } from "@/components/HeroMediaCarousel";
 import type { HeroSlide } from "@/lib/heroCarousel";
@@ -52,11 +52,9 @@ export function HeroCarousel({ products }: { products: Product[] }) {
           <a href={smsHref("Hi ADE Smart Home, I would like a smart lock quote.")} data-contact="sms" className="hero-browse-cta"><MessageSquareText size={18} aria-hidden="true" /><span>Text {businessInfo.phoneDisplay}</span></a>
         </div>
         <div className="hero-secondary-links">
-          <Link href="#reviews" className="hero-trust">
-            <span className="flex gap-0.5 text-[#d9b98f]" aria-hidden="true">
-              {[1, 2, 3, 4, 5].map(star => <Star key={star} size={14} className="fill-current" />)}
-            </span>{" "}
-            <span>5-star Google reviews</span>
+          <Link href="/gallery" className="hero-trust">
+            <Images size={16} className="text-[#d9b98f]" aria-hidden="true" />
+            <span>See our Adelaide installations</span>
           </Link>{" "}
           <Link href="/smart-lock-installation-only-adelaide" className="hero-install-link">Already have a lock? Installation only from ${INSTALL_ONLY_PRICES.compact}<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>

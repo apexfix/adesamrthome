@@ -64,9 +64,6 @@ export const WARRANTY_SUMMARY =
 export const PACKAGE_FROM_PRICE = 599;
 export const INSTALL_ONLY_PRICES = { compact: 200, mortise: 350 };
 
-/** Google Business Profile share link; used for the review section and the schema's hasMap/sameAs. */
-export const GOOGLE_BUSINESS_URL = "https://g.page/r/Cak2vtUI0QLfEBM";
-export const GOOGLE_REVIEW_URL = `${GOOGLE_BUSINESS_URL}/review`;
 
 export const socialProfiles = [
   "https://www.facebook.com/profile.php?id=61571291020457",

@@ -64,7 +64,7 @@ export function clearAttribution() {
 const STORAGE_KEY = "ade-lead-attribution-v1";
 
 const emptyAttribution: LeadAttribution = {
-  source: "direct",
+  source: "unattributed",
   medium: "none",
   campaign: "",
   content: "",
