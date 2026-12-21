@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Clock, Menu, MessageSquareText, X } from "lucide-react";
 import { BUSINESS_HOURS, SERVICE_AREA_LABEL, businessInfo, smsHref as buildSmsHref } from "@/lib/seoData";
@@ -14,18 +15,16 @@ const navLinks = [
   { name: "Contact", href: "/contact" },
 ];
 const productLinks = [
-  { name: "Installed prices", href: "/smart-lock-supply-installation-adelaide" },
   { name: "All Products", href: "/products" },
   { name: "Smart Locks", href: "/products?category=smart-lock" },
   { name: "Browse Lock Brands", href: "/brands" },
   { name: "Installation Only", href: "/smart-lock-installation-only-adelaide" },
 ];
 const primaryLinks = [
-  { name: "Installed prices", href: "/smart-lock-supply-installation-adelaide" },
   { name: "Smart Locks", href: "/products?category=smart-lock" },
   { name: "Installation Only", href: "/smart-lock-installation-only-adelaide" },
 ];
-const moreLinks = [productLinks[1], productLinks[3], ...navLinks.filter(link => link.href !== "/gallery")];
+const moreLinks = [productLinks[0], productLinks[2], ...navLinks.filter(link => link.href !== "/gallery")];
 function NavigationLocation({ onChange }: { onChange: (path: string, category: string | null) => void }) {
   const pathname = usePathname();
   const query = useSearchParams().toString();
@@ -184,11 +183,11 @@ export function Header({ productNavigation }: { productNavigation: ProductNaviga
       <a href="#site-content" className="skip-link">Skip to content</a>
       <div className="header-surface">
         <Link href="/" onClick={closeMenus} className="header-brand flex min-w-0 items-center">
-          <svg viewBox="0 0 44 46" width="40" height="42" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" className="ade-mark">
-            <path d="M2 20 22 3l20 17M7 21v20h30V21L22 9 7 21Z"/>
-            <path d="M15 41V22h14v19M24 29v4"/>
-          </svg>
-          <span className="ade-wordmark">ADE <span>Smart Home</span></span>
+          <Image src="/img/logo.png" alt="" width={44} height={44} className="header-brand-logo object-contain" />
+          <span className="header-brand-copy flex min-w-0 flex-col">
+            <span className="text-sm font-bold sm:text-base">ADE SMART HOME</span>{" "}
+            <span className="text-xs text-white/70">Adelaide smart lock installers</span>
+          </span>
         </Link>
         <nav ref={navigationRef} aria-label="Main navigation" className="desktop-navigation items-center gap-1">
           <span ref={indicatorRef} className="header-active-indicator" aria-hidden="true" />

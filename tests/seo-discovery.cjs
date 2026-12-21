@@ -21,8 +21,7 @@
     assert.equal(home.images.length, 3);
     const homeHtml = await (await page.request.get(base)).text();
     for (const image of home.images) {
-      const path = new URL(image).pathname;
-      assert.ok(homeHtml.includes(path) || homeHtml.includes(encodeURIComponent(path)), `Image absent from homepage: ${image}`);
+      assert.ok(homeHtml.includes(new URL(image).pathname), `Image absent from homepage: ${image}`);
       assert.equal((await page.request.head(base + new URL(image).pathname)).status(), 200);
     }
     assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);

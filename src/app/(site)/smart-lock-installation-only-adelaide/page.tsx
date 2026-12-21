@@ -8,14 +8,14 @@ import {
   ClipboardCheck,
   DoorOpen,
   PackageCheck,
+  MessageSquareText,
   Ruler,
   Smartphone,
   Wrench,
 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { InstallationInclusions } from "@/components/InstallationInclusions";
-import { DoorAction } from "@/components/LockSelection";
-import { INSTALL_ONLY_PRICES, siteUrl } from "@/lib/seoData";
+import { businessInfo, siteUrl } from "@/lib/seoData";
 
 const pageUrl = `${siteUrl}/smart-lock-installation-only-adelaide`;
 
@@ -226,7 +226,7 @@ export default function InstallationOnlyPage() {
   };
 
   return (
-    <main className="studio fitting">
+    <main className="bg-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -240,19 +240,66 @@ export default function InstallationOnlyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <section className="door-hero">
-        <div className="door-intro">
-          <p className="eyebrow">Adelaide · Installation only</p>
-          <h1>Getting your own smart lock fitted</h1>
-          <p className="door-price">Fitting from <strong>${INSTALL_ONLY_PRICES.compact}</strong> for a compatible lock you supply.</p>
-          <p className="door-note">Send me the model and a photo of your door. I’ll check the cut-out, frame and clearance before we book.</p>
-          <DoorAction/>
-          <a className="text-action" href="#installation-prices">Compare fitting prices <ArrowRight size={17}/></a>
+      <section className="relative flex min-h-[650px] items-end overflow-hidden bg-black pt-28 text-white md:min-h-[720px] md:items-center">
+        <Image
+          src="/img/products/lockin-v5-max/real-install-04.jpg"
+          alt="Smart lock installed on a timber door in Adelaide"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/70" />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 sm:px-8 md:pb-20 lg:px-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d9b98f]">
+            Adelaide installation-only service
+          </p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+            Smart Lock Installation Only{" "}
+            <span className="block text-[#d9b98f]">Adelaide</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-200 md:text-lg">
+            Already bought your lock? We install compatible customer-supplied models across
+            Adelaide. Send the model and door photos for a compatibility check and a confirmed installation quote.
+          </p>
+
+          <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
+            <Link
+              href="#quote"
+              className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#d9b98f] px-6 text-sm font-bold text-black transition-colors hover:bg-white"
+            >
+              Request Installation Quote
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>{" "}
+            <a href="#installation-prices" className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/60 bg-black/30 px-6 text-sm font-bold text-white hover:bg-black/50">
+              Compare installation prices <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            </a>{" "}
+            <a
+              href={`sms:${businessInfo.phoneInternational}?body=Hi%20ADE%20Smart%20Home%2C%20I%20would%20like%20an%20installation-only%20quote.`}
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/60 bg-black/30 px-6 text-sm font-bold text-white transition-colors hover:bg-white hover:text-black"
+            >
+              <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+              Text us
+            </a>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-xs text-zinc-200">
+            {[
+              "Compact lock installation $200",
+              "Standard 6068 mortise installation $350",
+              "Compatibility checked first",
+              "No upfront payment",
+            ].map(
+              (item) => (
+                <span key={item} className="inline-flex items-center gap-2">
+                  <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  {item}{" "}
+                </span>
+              ),
+            )}
+          </div>
         </div>
-        <figure className="door-photo">
-          <Image src="/img/products/lockin-v5-max/real-install-04.jpg" alt="Smart lock installed on a timber door in Adelaide" fill loading="eager" fetchPriority="high" sizes="(max-width:760px) 100vw, 51vw"/>
-          <figcaption><Link href="/gallery"><strong>See installations <ArrowRight size={18}/></strong><span>Adelaide metro</span></Link></figcaption>
-        </figure>
       </section>
 
       <section id="installation-prices" className="scroll-mt-28 border-b border-zinc-800 py-14 md:py-20">

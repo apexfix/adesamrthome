@@ -103,9 +103,8 @@ export async function GET() {
     xmlUrl(
       `${siteUrl}/`,
       latestDate(contactDate, catalogueDate, blogDate, process.env.SITEMAP_HOME_DATE),
-      ["/img/installations/lockin-v5-max-new-build-adelaide/builder-pull-handle-before.webp",
-        "/img/installations/lockin-v5-max-new-build-adelaide/lockin-v5-max-front-view.webp",
-        "/img/adelaide/eastwood-entrance.jpg"],
+      ["/img/hero/lockin-v5max-composition-v1.webp", "/img/hero/lockin-x9-composition-v1.webp",
+        "/img/installations/lockin-v5-max-63mm-timber-door-adelaide/lockin-v5-max-black-63mm-timber-door.webp"],
     ),
     xmlUrl(`${siteUrl}/products`, catalogueDate),
     xmlUrl(`${siteUrl}/about`, latestDate(siteLastModified, "2026-12-20"), [installationImages.v5Max]),
