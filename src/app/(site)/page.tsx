@@ -1,22 +1,13 @@
-import { getProducts } from "@/lib/api";
-import { ProductCard } from "@/components/ProductCard";
-import { RevealGroup } from "@/components/RevealGroup";
-import { HeroCarousel } from "@/components/HeroCarousel";
-import { ContactForm } from "@/components/ContactForm";
-import { FAQSection } from "@/components/FAQSection";
-import { ServicePathways } from "@/components/ServicePathways";
-import { HardJobs } from "@/components/HardJobs";
-import { InstallationInclusions } from "@/components/InstallationInclusions";
-import { AudiencePathways } from "@/components/AudiencePathways";
-import StoryCarousel from "@/components/StoryCarousel"; 
-import path from "path";
-import fs from "fs";
-import matter from "gray-matter";
-import type { Metadata } from "next";
-import { siteUrl } from "@/lib/seoData";
-import type { Product } from "@/types";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ContactForm } from "@/components/ContactForm";
+import { FAQSection } from "@/components/FAQSection";
+import { DoorStories } from "@/components/DoorStories";
+import { DoorAction, LockSelection } from "@/components/LockSelection";
+import { packages } from "@/lib/installedPackages";
+import { INSTALLER, businessInfo, smsHref, INSTALL_ONLY_PRICES, siteUrl } from "@/lib/seoData";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: { absolute: "Smart Lock Supply & Installation Adelaide | ADE Smart Home" },
@@ -55,124 +46,52 @@ export const metadata: Metadata = {
   },
 };
 
-// Named LocalStory to avoid clashing with other Story types.
-interface LocalStory {
-  slug: string;
-  title: string;
-  date: string;
-  coverImage: string;
-  category: string;
-  suburb: string;
-  contentType?: string;
-}
-
-export default async function Home() {
-  let products: Product[] = [];
-  try {
-    products = await getProducts(1, 100);
-  } catch (e) {
-    console.error("Product fetch error:", e);
-  }
-
-  // Supply + install packages first; the installation-only card sits last as the secondary option.
-  const featuredSlugs = ["lockin-x9-smart-lock", "lockin-s6-max-smart-lock", "lockin-v5-max-smart-lock", "smart-lock-installation-only-service"];
-  const featuredLocks = featuredSlugs.flatMap(slug => products.filter(product => product.slug === slug));
-  const postsDirectory = path.join(process.cwd(), "content/posts");
-  let latestStories: LocalStory[] = [];
-
-  if (fs.existsSync(postsDirectory)) {
-    const filenames = fs.readdirSync(postsDirectory);
-    latestStories = filenames
-      .filter(fn => fn.endsWith(".md"))
-      .map(filename => {
-        const fileContent = fs.readFileSync(path.join(postsDirectory, filename), "utf8");
-        const { data } = matter(fileContent);
-        return { 
-          slug: filename.replace(".md", ""), 
-          title: String(data.title || "Untitled Project"),
-          date: String(data.date || ""),
-          coverImage: String(data.coverImage || ""),
-          category: String(data.category || "Installation"),
-          suburb: String(data.suburb || "Adelaide"),
-          contentType: data.contentType,
-        };
-      })
-      .filter(story => story.contentType !== "guide")
-      .sort((a, b) => {
-        const dateA = new Date(a.date).getTime();
-        const dateB = new Date(b.date).getTime();
-        return dateB - dateA;
-      })
-      .slice(0, 6);
-  }
-
+export default function Home() {
   return (
-    <main className="flex flex-col bg-black">
-      <section className="home-hero relative overflow-hidden border-b border-zinc-900/50">
-        <HeroCarousel products={products} />
-      </section>
-
-      <HardJobs />
-      <ServicePathways />
-
-      <section id="products" className="scroll-mt-20 border-y border-zinc-900 bg-zinc-950 py-20 md:py-24">
-        <span id="smart-locks" className="block scroll-mt-28" />
-        <div className="container mx-auto max-w-[1500px] px-5 md:px-8 xl:px-10">
-          <div className="mb-10 flex flex-col gap-7 border-b border-zinc-800 pb-10 xl:flex-row xl:items-end xl:justify-between">
-            <div className="max-w-3xl">
-              <h2 className="text-3xl font-bold text-white md:text-5xl">
-                Smart locks with Adelaide installation included
-              </h2>
-              <p className="mt-5 text-base leading-7 text-zinc-400 md:text-lg">
-                Choose a supplied-and-installed Lockin smart lock, or book us to fit
-                a compatible lock you already own. We check your door before booking.
-              </p>
-            </div>
-            <Link href="/products?category=smart-lock" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold text-[#d9b98f]">
-              Browse smart locks <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <RevealGroup className="product-rail -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
-            {featuredLocks.map((product) => (
-              <div key={product.id} className="flex w-[78%] shrink-0 snap-start sm:w-auto [&>a]:w-full">
-                <ProductCard
-                  product={product}
-                  imageSizes={product.kind === "service"
-                    ? "(max-width: 639px) 52vw, (max-width: 1279px) 36vw, 250px"
-                    : "(max-width: 639px) 76vw, (max-width: 1279px) 50vw, 350px"}
-                />
-              </div>
-            ))}
-          </RevealGroup>
-          <div className="mt-10 flex justify-center">
-            <Link
-              href="/products"
-              className="glass-control inline-flex min-h-12 items-center gap-2 rounded-md border px-6 text-sm font-bold text-white hover:text-[#d9b98f]"
-            >
-              View all products
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+    <main className="studio">
+      <section className="studio-width opening">
+        <h1>Smart lock installation in Adelaide</h1>
+        <DoorStories />
+        <div className="estimate">
+          <Link href="/smart-lock-supply-installation-adelaide">Lock and installation <strong>from ${packages[0].price}</strong><ArrowRight size={18}/></Link>
+          <p>Choose a lock and we’ll fit it, set up the app and show you how to add another person.</p>
+          <Link href="/smart-lock-installation-only-adelaide">Fitting your own lock <strong>from ${INSTALL_ONLY_PRICES.compact}</strong><ArrowRight size={18}/></Link>
+          <p>Standard fitting is ${INSTALL_ONLY_PRICES.compact} for a compact lock or ${INSTALL_ONLY_PRICES.mortise} for a full-size 6068 mortise lock.</p>
+          <div className="photo-request">
+            <h2>Will it fit my door?</h2>
+            <p>Send {INSTALLER.name} two photos, one facing the door and one showing the latch on the edge. Include your suburb for a quote.</p>
+            <DoorAction text="Send door photos" />
+            <a href={smsHref()}>SMS {businessInfo.phoneDisplay}</a>
           </div>
         </div>
       </section>
-
-      {latestStories.length > 0 && (
-        <section className="border-b border-zinc-900 bg-black py-16 md:py-24">
-          <div className="mx-auto max-w-[1500px] px-5 md:px-8 xl:px-10">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-              <div>
-                <h2 className="text-3xl font-bold text-white md:text-5xl">Recent installations across Adelaide</h2>
-              </div>
-              <Link href="/gallery" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#d9b98f]">View all installations <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </div>
-            <StoryCarousel stories={latestStories} />
+      <LockSelection />
+      <section className="local-work" id="installations">
+        <div className="studio-width">
+          <figure>
+            <Image src="/img/adelaide/eastwood-entrance.jpg" alt="A house entrance in Adelaide, South Australia" width={768} height={1024} sizes="(max-width:760px) 86vw, 310px"/>
+            <figcaption>Adelaide, South Australia · <a href="https://commons.wikimedia.org/wiki/File:House_in_Adelaide,_South_Australia.jpg">Michael Coghlan</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption>
+          </figure>
+          <div>
+            <h2>Where we work</h2>
+            <p>We fit smart locks across Adelaide metro. If you have a screen door, send a side view too. We’ll check there’s room for the new handle when both doors are shut.</p>
+            <Link className="text-action" href="/service-areas">Check your suburb <ArrowRight size={18}/></Link>
+            <h3>From recent installations</h3>
+            <Link href="/blog/dessmann-imported-chinese-smart-lock-adelaide">Fitting a Dessmann bought overseas</Link>
+            <Link href="/blog/philips-easykey-bunnings-special-cnc-solution">Making a new strike plate for a Philips EasyKey</Link>
+            <Link href="/blog/ezviz-dl05-retrofit-adelaide">Replacing an old lock with an EZVIZ DL05</Link>
+            <Link className="text-action" href="/gallery">More installation photos <ArrowRight size={18}/></Link>
           </div>
-        </section>
-      )}
-      <InstallationInclusions quoteHref="#quote" />
-      <AudiencePathways />
+        </div>
+      </section>
+      <ContactForm />
       <FAQSection quoteHref="#quote" />
-      <ContactForm mixedServices />
+      <nav className="studio-width other-work" aria-label="More Adelaide services">
+        <Link href="/about">About ADE Smart Home</Link>
+        <Link href="/airbnb-smart-lock-installation-adelaide">Airbnb hosts</Link>
+        <Link href="/property-manager-smart-lock-installation-adelaide">Property managers</Link>
+        <Link href="/new-home-smart-lock-installation-adelaide">New homes</Link>
+      </nav>
     </main>
   );
 }

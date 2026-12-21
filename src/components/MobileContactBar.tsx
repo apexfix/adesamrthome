@@ -10,6 +10,16 @@ import { useEffect, useRef, useState } from "react";
 export function MobileContactBar() {
   const pathname = usePathname();
   const [visiblePrimaryPath, setVisiblePrimaryPath] = useState<string | null>(null);
+  const [visibleQuotePath, setVisibleQuotePath] = useState<string | null>(null);
+  useEffect(() => {
+    const quote = document.querySelector("#quote");
+    if (!quote || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisibleQuotePath(entry.isIntersecting ? pathname : null);
+    });
+    observer.observe(quote);
+    return () => observer.disconnect();
+  }, [pathname]);
   const dockRef = useRef<HTMLElement>(null);
   const [formActive, setFormActive] = useState(false);
   useEffect(() => {
@@ -95,7 +105,7 @@ export function MobileContactBar() {
   return (
     <>
       <div className="mobile-contact-spacer h-24 bg-zinc-950 md:hidden" aria-hidden="true" />
-      <nav ref={dockRef} aria-label="Quick contact" data-primary-visible={visiblePrimaryPath === pathname} data-form-active={formActive}
+      <nav ref={dockRef} aria-label="Quick contact" data-primary-visible={visiblePrimaryPath === pathname} data-form-active={formActive || visibleQuotePath === pathname}
         className="liquid-glass mobile-contact-dock fixed z-[70] grid items-center rounded-lg border md:hidden">
         <a
           href={smsHref}
@@ -107,7 +117,7 @@ export function MobileContactBar() {
           <span>Text us</span>
         </a>{" "}
         <Link
-          href={pathname === "/" ? "#quote" : "/contact#quote"}
+          href={["/", "/smart-lock-supply-installation-adelaide", "/smart-lock-installation-only-adelaide"].includes(pathname) ? "#quote" : "/contact#quote"}
           onClick={onQuoteFormClick}
           aria-label={isMixedProductsPage ? "Get a quote" : "Get a quote with door photos"}
           className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#d9b98f] px-2 text-sm font-bold text-black"

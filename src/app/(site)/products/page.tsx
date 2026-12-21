@@ -75,7 +75,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   };
 
   return (
-    <main className="min-h-screen bg-black pt-32 pb-24">
+    <main className="door-catalogue min-h-screen bg-black pt-32 pb-24">
       {!filtered && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <div className="container mx-auto max-w-[1500px] px-5 md:px-8 xl:px-10">

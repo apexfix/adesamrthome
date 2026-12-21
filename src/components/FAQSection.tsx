@@ -3,64 +3,28 @@ import { Plus } from "lucide-react";
 
 const faqs = [
   {
-    question: "Will a smart lock fit my existing door?",
-    answer:
-      "Most timber and aluminium doors in Adelaide are compatible with smart locks, but the correct model depends on your door thickness, current lock position, door frame clearance and lock body structure. We recommend sending photos of your door for a free compatibility check before booking.",
+    question: "Will the new lock cover the holes in my door?",
+    answer: "It depends on where the old handle and deadbolt sit. Send a photo of each side of the door and the latch edge. Leave the old lock in place.",
   },
   {
-    question: "Can you install a smart lock on an aluminium door?",
-    answer:
-      "Yes, many aluminium doors can support smart lock installation. However, aluminium doors usually require more careful checking because the frame, lock cavity and door thickness may limit which smart lock models can be installed.",
+    question: "What if I have a security screen door?",
+    answer: "We need to check that the handles won’t hit each other. A side photo showing the gap between the two doors helps us choose a lock.",
   },
   {
-    question: "Can you install a smart lock with a security screen door?",
-    answer:
-      "In some cases, yes. It depends on the distance between the main door and the security screen door, the handle position and whether there is enough clearance for the smart lock body. Please send us photos first so we can check it properly.",
+    question: "Can you fit a lock on an aluminium door?",
+    answer: "Often, yes. The narrow strip beside the glass needs enough room for the lock body. A photo with a tape measure across that strip helps.",
   },
   {
-    question: "Do I need a locksmith or a smart lock installer?",
-    answer:
-      "For normal lock replacement, a locksmith may be enough. For smart locks, you need someone who understands both door hardware and smart lock setup. ADE Smart Home focuses on smart lock installation, app setup, user management and clean flush-finish workmanship.",
+    question: "Can I bring my own lock?",
+    answer: "Yes. Send the model number or a shop link before you buy. For imported locks we also check whether the app works in Australia.",
   },
   {
-    question: "Can you replace my old digital lock?",
-    answer:
-      "Yes. We can replace many old digital locks with newer fingerprint, keypad, video or app-controlled smart locks. The replacement depends on the old cut-out size and whether the new lock can cover or fit the existing holes.",
+    question: "How long will you need at my place?",
+    answer: "Allow one to two hours for a standard fitting. If the door needs new cut-outs or repairs, it can take longer.",
   },
   {
-    question: "Can I use a smart lock for Airbnb or rental property?",
-    answer:
-      "Yes. Many smart locks allow temporary passcodes, scheduled access and app-based user management. This can be useful for Airbnb hosts, rental properties, cleaners and family access. We can help set up the basic user access after installation.",
-  },
-  {
-    question: "Which smart lock is best for Adelaide weather?",
-    answer:
-      "The best option depends on whether the lock is fully exposed to rain, sun and wind. For external doors, we recommend choosing a model with suitable weather resistance and stable local support. We can recommend options after checking your door and installation location.",
-  },
-  {
-    question: "Can you install imported Chinese smart locks in Adelaide?",
-    answer:
-      "Yes, we install many imported smart locks. However, imported locks often require more careful fitting because the lock body, mortise size, language settings and app compatibility may differ from standard Australian lock setups.",
-  },
-  {
-    question: "Can you install a smart lock that I bought elsewhere?",
-    answer:
-      "Yes, we offer installation-only service for suitable customer-supplied smart locks. Send us the exact model, photos of the lock and photos of both sides and the edge of your door. We will check compatibility and quote the installation scope before booking.",
-  },
-  {
-    question: "How much does smart lock installation cost in Adelaide?",
-    answer:
-      "For a compatible customer-supplied lock, standard installation is $200 for a compact smart lock or small lock body and $350 for a full-size smart lock using a standard 6068 mortise. Extra parts, repairs, unusual door preparation or non-standard work are quoted before booking. Supplied-and-installed lock packages start from $599.",
-  },
-  {
-    question: "What happens if the smart lock battery dies?",
-    answer:
-      "Most smart locks provide low-battery alerts before the battery runs out. Many models also support emergency power through USB-C or micro-USB and include backup mechanical keys. We will explain the emergency access method after installation.",
-  },
-  {
-    question: "How long does a professional smart lock installation take?",
-    answer:
-      "A standard smart lock installation usually takes around 1 to 2 hours. More complex installations, imported locks, mortise lock conversions or doors requiring extra modification may take longer.",
+    question: "How do I get in if the battery goes flat?",
+    answer: "Depending on the model, you can use a backup key or connect a power bank to the outside of the lock. We’ll show you which method works on yours.",
   },
   {
     question: "What warranty do you provide?",
@@ -95,12 +59,9 @@ export function FAQSection({ quoteHref = "/contact#quote" }: { quoteHref?: strin
       <div className="container mx-auto max-w-[1500px] px-5 md:px-8 xl:px-10">
         <div className="max-w-3xl">
           <h2 className="text-3xl font-bold md:text-5xl">
-            {"Smart Lock Installation FAQ"}
+            {"Before we visit"}
           </h2>
 
-          <p className="mt-5 text-base leading-7 text-zinc-400 md:text-lg">
-            {"Common questions about smart lock installation, door compatibility, imported smart locks, security screen doors and local Adelaide support."}
-          </p>
         </div>
 
         <div className="mt-10 divide-y divide-zinc-800 border-y border-zinc-800">
@@ -115,22 +76,9 @@ export function FAQSection({ quoteHref = "/contact#quote" }: { quoteHref?: strin
           ))}
         </div>
 
-        <div className="mt-12 grid gap-7 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <h3 className="text-2xl font-bold">{"Not sure if your door can fit a smart lock?"}</h3>
-            <p className="mt-3 max-w-2xl leading-7 text-zinc-400">
-              {"Send photos of your door, current lock and frame. We will check the door type and recommend a suitable installation option."}
-            </p>
-          </div>
-          <div>
-            <Link
-              href={quoteHref}
-              className="inline-flex min-h-12 items-center rounded-md bg-[#d9b98f] px-6 font-bold text-black transition-colors hover:bg-[#f0d7b9]"
-            >
-              {"Send Door Photos for Free Check"}
-            </Link>
-          </div>
-        </div>
+        <Link href={quoteHref} className="mt-8 inline-flex items-center rounded px-5 py-3 font-semibold">
+          Ask about your door
+        </Link>
       </div>
     </section>
   );

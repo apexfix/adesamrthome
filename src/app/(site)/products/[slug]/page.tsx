@@ -1,7 +1,6 @@
 import { getProduct } from "@/lib/api";
 import { notFound } from "next/navigation";
 import {
-  Calendar,
   Camera,
   ChevronRight,
   MessageSquareText,
@@ -407,7 +406,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 pb-24 pt-28 text-white md:pt-32">
+    <main className="door-detail min-h-screen bg-zinc-950 pb-24 pt-28 text-white md:pt-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -514,6 +513,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             <div className="product-actions mt-4 flex flex-col gap-3">
+              <div
+                className="border-t border-zinc-800 pt-5 text-base leading-7 text-zinc-300"
+                dangerouslySetInnerHTML={{ __html: product.short_description || "" }}
+              />
               <p className={`text-sm ${stock ? product.in_stock ? "text-emerald-400" : "text-amber-300" : "text-zinc-300"}`}>
                 {isService
                   ? "Send photos before booking"
@@ -522,12 +525,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Link
-                  href={`/contact?service=${isService ? "installation-only" : "supply-install"}&product=${encodedProductName}`}
+                  href={`/contact?service=${isService ? "installation-only" : "supply-install"}&product=${encodedProductName}#quote`}
                   data-product-enquiry
                   className="product-primary-action min-h-12 bg-[#c5a47e] px-4 py-3 text-black hover:bg-[#e8d0a9] rounded-md font-bold text-base flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Calendar className="w-5 h-5" aria-hidden="true" />
-                  {isService ? "Request Installation Quote" : "Enquire About This Lock"}
+                  <Camera className="w-5 h-5" aria-hidden="true" />
+                  {isService ? "Check my installation" : "Will this fit my door?"}
                 </Link>{" "}
                 <a
                   href={`sms:${businessInfo.phoneInternational}?body=${quotePrefill}`}
@@ -537,6 +540,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   Text Us
                 </a>
               </div>
+              <details className="door-terms">
+                <summary>Installation, warranty &amp; delivery</summary>
               <p className="product-scope my-4 text-sm leading-6 text-zinc-300">
                 {isService
                   ? "Installation only; the customer supplies the smart lock. Standard prices apply after compatibility confirmation. Extra parts, repairs and non-standard work are quoted before booking."
@@ -564,7 +569,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {" "}</Link>
                 {!isService && (
                   <Link
-                    href={`/contact?service=installation-only&product=${encodedProductName}`}
+                    href={`/contact?service=installation-only&product=${encodedProductName}#quote`}
                     className="inline-flex min-h-11 items-center gap-2 text-[#d9b98f] hover:underline"
                   >
                     <Tag className="h-4 w-4" aria-hidden="true" />
@@ -572,10 +577,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   {" "}</Link>
                 )}
               </div>
-              <div
-                className="border-t border-zinc-800 pt-5 text-base leading-7 text-zinc-300"
-                dangerouslySetInnerHTML={{ __html: product.short_description || "" }}
-              />
               <p className="flex items-start gap-2 text-sm leading-6 text-zinc-400">
                 <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[#c5a47e]" aria-hidden="true" />
                 {isService ? "Free door compatibility check before booking." : "Adelaide local product support."}
@@ -593,10 +594,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   .
                 </p>
               )}
+              </details>
             </div>
           </div>
         </section>
 
+        <div className="product-info-dark">
         <InstallationInclusions />
 
         {/* 详细描述区 */}
@@ -697,6 +700,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         )}
 
+        </div>
       </div>
     </main>
   );

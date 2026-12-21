@@ -67,7 +67,7 @@ export default async function ContactPage({
   };
 
   return (
-    <main className="min-h-screen bg-zinc-950 pt-28 text-white md:pt-32">
+    <main className="door-contact min-h-screen bg-zinc-950 pt-28 text-white md:pt-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}

@@ -24,16 +24,20 @@ const landing = "/smart-lock-supply-installation-adelaide";
     assert.match(await page.title(),/\$599/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
     const offers = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]'),node=>JSON.parse(node.textContent)).find(o=>o["@type"]==="Service" && Array.isArray(o.offers)).offers);
-    const cards = page.locator("#packages article");
+    const cards = page.locator("#packages tbody tr");
+    assert.equal(await page.locator("#packages tbody tr:visible").count(),9);
     assert.equal(await cards.count(),offers.length);
     assert.equal(offers.length,9);
-    for (const [i, offer] of offers.entries()) {
+    for (let i=0; i<offers.length; i++) {
       const card = cards.nth(i);
+      const path = await card.locator("a.model-link").getAttribute("href");
+      const offer = offers.find(entry => new URL(entry.url).pathname === path);
+      assert.ok(offer);
       assert.ok((await card.innerText()).includes("$"+offer.price));
-      assert.equal(new URL(await card.locator("a[href^='/products/']").getAttribute("href"),base).pathname,new URL(offer.url).pathname);
-      assert.equal(new URL(await card.locator("a[href^='/contact']").getAttribute("href"),base).searchParams.get("product"),await card.locator("h3").innerText());
+      assert.equal(new URL(await card.locator("th a").getAttribute("href"),base).pathname,new URL(offer.url).pathname);
+      assert.equal(new URL(await card.locator("a[href^='/contact']").getAttribute("href"),base).searchParams.get("product"),await card.locator("th span").innerText());
     }
-    await page.getByRole("link",{name:"Get a quote for ORVIBO S2",exact:true}).click();
+    await page.getByRole("link",{name:"Check fit for ORVIBO S2",exact:true}).click();
     const form = page.locator("#quote form");
     await form.locator("[name=product]").waitFor();
     assert.equal(await form.locator("[name=product]").inputValue(),"ORVIBO S2");

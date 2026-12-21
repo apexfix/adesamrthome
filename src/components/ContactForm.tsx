@@ -53,7 +53,6 @@ const acceptedPhotoTypes = new Set(PHOTO_MIME_TYPES);
 
 type ContactFormProps = {
   compact?: boolean;
-  mixedServices?: boolean;
   initialService?: string;
   initialProduct?: string;
 };
@@ -117,11 +116,10 @@ async function compressPhoto(file: File, index: number): Promise<File> {
 
 export function ContactForm({
   compact = false,
-  mixedServices = false,
   initialService,
   initialProduct,
 }: ContactFormProps = {}) {
-  const SectionHeading = compact ? "h2" : "h3";
+
   const enhanced = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -461,7 +459,7 @@ export function ContactForm({
   if (confirmedLeadId) {
     const referenceMessage = `Hi ADE Smart Home, I would like to add details to enquiry ${confirmedLeadId}.`;
     return (
-      <section id="quote" className="quote-section border-y border-zinc-800 bg-zinc-950 px-5 py-12 text-white md:px-8 md:py-16">
+      <section id="quote" tabIndex={-1} className="quote-section border-y border-zinc-800 bg-zinc-950 px-5 py-12 text-white md:px-8 md:py-16">
         <div ref={receiptRef} data-enquiry-receipt role="status" tabIndex={-1} className="mx-auto max-w-3xl wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#d9b98f]">
           <CheckCircle2 className="enquiry-received-icon mb-5 h-10 w-10 text-emerald-400" aria-hidden="true" />
           <h2 className="text-2xl font-bold leading-tight md:text-3xl">Your enquiry has been received.</h2>
@@ -482,22 +480,11 @@ export function ContactForm({
   }
 
   return (
-    <section id="quote" className={`quote-section border-y border-zinc-800 bg-zinc-950 ${compact ? "py-8 md:py-12" : "py-16 md:py-24"}`}>
+    <section id="quote" tabIndex={-1} className={`quote-section border-y border-zinc-800 bg-zinc-950 ${compact ? "py-8 md:py-12" : "py-16 md:py-24"}`}>
       <div className="container mx-auto max-w-[1500px] px-5 md:px-8 xl:px-10">
-        {!compact && <div className="mb-10 max-w-3xl">
-          <h2 className="text-3xl font-black tracking-tight text-white md:text-5xl">
-            {mixedServices ? "Get a smart lock quote" : "Tell Us About Your Door"}
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
-            {mixedServices
-              ? "Supply and install, or fitting for a lock you already own. Choose your service below and we will reply by SMS or email."
-              : "Add your suburb, preferred timing and door photos for a faster compatibility check. We will review the details and reply by SMS or email with the next step."}
-          </p>
-        </div>}
-
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
           <div className="enquiry-contact-options order-2 min-w-0 self-start border-t border-white/15 py-6 wrap-anywhere lg:order-1 lg:border-t-0 lg:py-8">
-            <SectionHeading className="text-xl font-bold text-white">Prefer to message us directly?</SectionHeading>
+            <h2 className="text-xl font-bold text-white">Text or email John</h2>
             <p className="mt-2 max-w-[48ch] text-sm leading-6 text-zinc-400">Text {businessInfo.phoneDisplay} ({BUSINESS_HOURS.label}) or email door photos any time.</p>
             <div className="mt-6 space-y-3">
               <div className="flex items-center gap-2">
@@ -545,13 +532,13 @@ export function ContactForm({
           </div>
 
           <div className="enquiry-panel relative order-1 min-w-0 rounded-lg border p-5 md:p-9 lg:order-2">
-            <SectionHeading className="break-words text-2xl font-bold text-white">
+            <h2 className="break-words text-2xl font-bold text-white">
               {formData.product
                 ? `Ask about ${formData.product}`
-                : "Request an installation quote"}
-            </SectionHeading>
+                : "Request a free door check"}
+            </h2>
             <p id={contactHintId} className="enquiry-muted mt-3 text-base leading-7">
-              Leave your name, suburb and mobile or email. Photos are optional and can be sent later. Compatible locks bought elsewhere are welcome.
+              We’ll reply by SMS or email with a price for your door.
             </p>
 
               <div className="enquiry-direct mt-5 flex flex-wrap items-center gap-x-6 border-y border-[#3f3f46] py-1">
@@ -575,6 +562,75 @@ export function ContactForm({
               className="mt-7 [&_input]:text-base [&_select]:text-base [&_textarea]:text-base"
             >
               <fieldset disabled={!enhanced} aria-label="Enquiry details" className="space-y-5">
+              <div key={formData.service} data-enquiry-service-fields data-enhanced={enhanced} className="space-y-5">
+              <fieldset>
+                <legend className="enquiry-label">
+                  Door photos <span className="enquiry-muted font-normal">(optional)</span>
+                </legend>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-zinc-700 py-3">
+                  <p className="enquiry-muted text-sm">Start with the front of the door and the latch edge.</p>
+                  <p className="text-sm font-semibold text-[#d9b98f]" aria-live="polite">
+                    {photos.length} of {MAX_PHOTOS} added
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isSubmitting || isPreparingPhotos || photos.length >= MAX_PHOTOS}
+                  className="enquiry-upload mt-3 flex min-h-20 w-full items-center justify-center gap-3 rounded-md border border-dashed px-4 py-3 text-base font-semibold"
+                >
+                  <ImagePlus className="h-5 w-5 shrink-0 text-[#d9b98f]" aria-hidden="true" />
+                  {isPreparingPhotos
+                    ? "Preparing photos…"
+                    : photos.length >= MAX_PHOTOS
+                      ? "Four photos added"
+                      : photos.length
+                      ? "Add another photo"
+                      : "Add door photos"}
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  aria-label="Upload door photos"
+                  onChange={handlePhotoSelection}
+                  disabled={isPreparingPhotos || isSubmitting}
+                  className="sr-only"
+                />
+                <p className="enquiry-muted mt-3 max-w-[68ch] text-sm leading-6">
+                  Up to four photos (JPEG, PNG or WebP). We resize large files before sending.
+                </p>
+                {photos.length === MAX_PHOTOS && !photoLimitError && (
+                  <p role="status" className="enquiry-success mt-3 border-l-4 px-3 py-3 text-sm font-semibold">
+                    Four photos added. This gives us a better starting point for the door check.
+                  </p>
+                )}
+                {photos.length > 0 && (
+                  <ul className="enquiry-photos mt-3 divide-y divide-zinc-700 border-y border-zinc-700">
+                    {photos.map((photo, index) => (
+                      <li key={`${photo.name}-${photo.lastModified}-${index}`} className="enquiry-photo-row enquiry-muted py-3 text-sm">
+                        <EnquiryPhotoPreview photo={photo} />
+                        <span className="enquiry-photo-caption min-w-0 break-words">{index + 1}. {photo.name} · {formatFileSize(photo.size)}</span>
+                        <button
+                          type="button"
+                          disabled={isSubmitting || isPreparingPhotos}
+                          onClick={() => setPhotos((current) => current.filter((_, photoIndex) => photoIndex !== index))}
+                          className="enquiry-remove inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md"
+                          aria-label={`Remove ${photo.name}`}
+                        >
+                          <X className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {photoError && <p role="alert" className="enquiry-error mt-3 border-l-4 px-3 py-3 text-sm [overflow-wrap:anywhere]">{photoError}</p>}
+                {photoLimitError && <p role="alert" className="enquiry-error mt-3 border-l-4 px-3 py-3 text-sm">{photoLimitError}</p>}
+              </fieldset>
+
+              </div>
+
               <fieldset disabled={isSubmitting}>
                 <legend className="mb-2 enquiry-label">
                   Service needed
@@ -595,7 +651,7 @@ export function ContactForm({
                 </div>
               </fieldset>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="enquiry-essential grid gap-5 sm:grid-cols-2">
                 <label className="space-y-2 enquiry-label">
                   Name
                   <input
@@ -624,9 +680,6 @@ export function ContactForm({
                     placeholder="04xx xxx xxx"
                   />
                 </label>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
                 <label className="space-y-2 enquiry-label">
                   Suburb / postcode
                   <input
@@ -660,7 +713,7 @@ export function ContactForm({
 
               <details className="rounded-md border border-zinc-700 px-4" open={initialProduct ? true : undefined}>
                 <summary className="cursor-pointer py-3 text-sm font-semibold leading-6 text-[#e5c59f]">
-                  Model, property &amp; timing (optional)
+                  Model, property, timing &amp; notes (optional)
                 </summary>
                 <div className="space-y-5 pb-5">
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -721,91 +774,19 @@ export function ContactForm({
                       <option value="Kaadas K70 SE" />
                     </datalist>
                   </label>
+                  <label className="block space-y-2 enquiry-label">
+                    Anything else? <span className="enquiry-muted font-normal">optional</span>
+                    <textarea
+                      name="message"
+                      rows={2}
+                      value={formData.message}
+                      onChange={handleChange}
+                      className="enquiry-input w-full resize-y p-4 font-normal"
+                      placeholder="Tell us about the existing lock, security screen, building access or any special requirements."
+                    />
+                  </label>
                 </div>
               </details>
-
-              <div key={formData.service} data-enquiry-service-fields data-enhanced={enhanced} className="space-y-5">
-              <fieldset>
-                <legend className="enquiry-label">
-                  Door photos <span className="enquiry-muted font-normal">recommended for a more accurate quote</span>
-                </legend>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-zinc-700 py-3">
-                  <p className="enquiry-muted text-sm">Outside, inside, door edge and frame</p>
-                  <p className="text-sm font-semibold text-[#d9b98f]" aria-live="polite">
-                    {photos.length} of {MAX_PHOTOS} added
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={isSubmitting || isPreparingPhotos || photos.length >= MAX_PHOTOS}
-                  className="enquiry-upload mt-3 flex min-h-20 w-full items-center justify-center gap-3 rounded-md border border-dashed px-4 py-3 text-base font-semibold"
-                >
-                  <ImagePlus className="h-5 w-5 shrink-0 text-[#d9b98f]" aria-hidden="true" />
-                  {isPreparingPhotos
-                    ? "Preparing photos…"
-                    : photos.length >= MAX_PHOTOS
-                      ? "Four photos added"
-                      : photos.length
-                      ? "Add another photo"
-                      : "Add door photos"}
-                </button>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  multiple
-                  aria-label="Upload door photos"
-                  onChange={handlePhotoSelection}
-                  disabled={isPreparingPhotos || isSubmitting}
-                  className="sr-only"
-                />
-                <p className="enquiry-muted mt-3 max-w-[68ch] text-sm leading-6">
-                  Send what you have; more photos can be added later by SMS or email.
-                  Up to four JPEG, PNG or WebP images. Large photos are resized before sending,
-                  to 1&nbsp;MB each and 3.5&nbsp;MB combined.
-                </p>
-                {photos.length === MAX_PHOTOS && !photoLimitError && (
-                  <p role="status" className="enquiry-success mt-3 border-l-4 px-3 py-3 text-sm font-semibold">
-                    Four photos added. This gives us a better starting point for the door check.
-                  </p>
-                )}
-                {photos.length > 0 && (
-                  <ul className="enquiry-photos mt-3 divide-y divide-zinc-700 border-y border-zinc-700">
-                    {photos.map((photo, index) => (
-                      <li key={`${photo.name}-${photo.lastModified}-${index}`} className="enquiry-photo-row enquiry-muted py-3 text-sm">
-                        <EnquiryPhotoPreview photo={photo} />
-                        <span className="enquiry-photo-caption min-w-0 break-words">{index + 1}. {photo.name} · {formatFileSize(photo.size)}</span>
-                        <button
-                          type="button"
-                          disabled={isSubmitting || isPreparingPhotos}
-                          onClick={() => setPhotos((current) => current.filter((_, photoIndex) => photoIndex !== index))}
-                          className="enquiry-remove inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md"
-                          aria-label={`Remove ${photo.name}`}
-                        >
-                          <X className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {photoError && <p role="alert" className="enquiry-error mt-3 border-l-4 px-3 py-3 text-sm [overflow-wrap:anywhere]">{photoError}</p>}
-                {photoLimitError && <p role="alert" className="enquiry-error mt-3 border-l-4 px-3 py-3 text-sm">{photoLimitError}</p>}
-              </fieldset>
-
-              </div>
-
-              <label className="block space-y-2 enquiry-label">
-                Anything else? <span className="enquiry-muted font-normal">optional</span>
-                <textarea
-                  name="message"
-                  rows={2}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="enquiry-input w-full resize-y p-4 font-normal"
-                  placeholder="Tell us about the existing lock, security screen, building access or any special requirements."
-                />
-              </label>
 
               {errorMessage && (
                 <p role="alert" className="enquiry-error border-l-4 px-4 py-3 text-base leading-6">
@@ -823,7 +804,7 @@ export function ContactForm({
                   ? "Sending…"
                   : isDeliveryUncertain
                     ? "Send another copy"
-                  : "Request an installation quote"}</span>
+                  : "Request a free door check"}</span>
                 </span>{" "}
                 <Send className={`h-4 w-4 shrink-0 ${isSubmitting ? "invisible" : ""}`} aria-hidden="true" />
               </button>
