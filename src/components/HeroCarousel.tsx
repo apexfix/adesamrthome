@@ -15,6 +15,13 @@ export function HeroCarousel({ products }: { products: Product[] }) {
 
   const slides: HeroSlide[] = [
     {
+      id: "s2", title: "ORVIBO S2",
+      description: installedPrice("orvibo-s2-smart-lock-installation-adelaide"),
+      href: "/products/orvibo-s2-smart-lock-installation-adelaide",
+      src: "/img/products/orvibo-s2/orvibo-s2-official-detail.png",
+      alt: "Official ORVIBO S2 smart lock close-up with gold handle and keypad",
+    },
+    {
       id: "v5max", title: "Lockin V5 MAX",
       description: installedPrice("lockin-v5-max-smart-lock"),
       href: "/products/lockin-v5-max-smart-lock",

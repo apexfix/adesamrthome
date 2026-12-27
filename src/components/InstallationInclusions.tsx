@@ -9,7 +9,7 @@ const inclusions = [
   { when: "Last thing", title: "On-site vacuum clean-up", text: "We vacuum up installation dust and debris around the work area before the handover." },
 ];
 
-export function InstallationInclusions({ quoteHref = "/contact#quote" }: { quoteHref?: string }) {
+export function InstallationInclusions({ quoteHref = "/contact#quote", showInstallationOnlyPriceNote = false }: { quoteHref?: string; showInstallationOnlyPriceNote?: boolean }) {
   return (
     <section id="installation-inclusions" aria-labelledby="installation-inclusions-title" className="scroll-mt-28 border-y border-zinc-800 bg-zinc-950 py-14 text-white md:py-20">
       <div className="container mx-auto grid max-w-[1500px] gap-x-16 gap-y-10 px-5 md:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:px-10">
@@ -30,7 +30,7 @@ export function InstallationInclusions({ quoteHref = "/contact#quote" }: { quote
               </li>
             ))}
           </ol>
-          <p className="mt-9 max-w-[65ch] border-t border-zinc-800 pt-5 text-sm leading-6 text-zinc-400">Installation-only prices exclude the lock. Any non-standard door work or extra parts are discussed and quoted before booking. You enter and keep your own access codes.</p>
+          <p className="mt-9 max-w-[65ch] border-t border-zinc-800 pt-5 text-sm leading-6 text-zinc-400">{showInstallationOnlyPriceNote && "Installation-only prices exclude the lock. "}Any non-standard door work or extra parts are discussed and quoted before booking. You enter and keep your own access codes.</p>
         </div>
       </div>
     </section>

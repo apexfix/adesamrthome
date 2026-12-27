@@ -597,7 +597,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
 
-        <InstallationInclusions />
+        <InstallationInclusions showInstallationOnlyPriceNote={isService} />
 
         {/* 详细描述区 */}
         <nav aria-label="Product details" className="mb-10 flex flex-wrap gap-x-8 gap-y-2 border-y border-zinc-800 py-3 text-sm font-semibold text-[#d9b98f]">

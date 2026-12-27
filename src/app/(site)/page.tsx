@@ -75,7 +75,7 @@ export default async function Home() {
   }
 
   // Supply + install packages first; the installation-only card sits last as the secondary option.
-  const featuredSlugs = ["lockin-x9-smart-lock", "lockin-s6-max-smart-lock", "lockin-v5-max-smart-lock", "smart-lock-installation-only-service"];
+  const featuredSlugs = ["orvibo-s2-smart-lock-installation-adelaide", "lockin-x9-smart-lock", "lockin-v5-max-smart-lock", "smart-lock-installation-only-service"];
   const featuredLocks = featuredSlugs.flatMap(slug => products.filter(product => product.slug === slug));
   const postsDirectory = path.join(process.cwd(), "content/posts");
   let latestStories: LocalStory[] = [];
@@ -112,7 +112,6 @@ export default async function Home() {
         <HeroCarousel products={products} />
       </section>
 
-      <HardJobs />
       <ServicePathways />
 
       <section id="products" className="scroll-mt-20 border-y border-zinc-900 bg-zinc-950 py-20 md:py-24">
@@ -124,7 +123,7 @@ export default async function Home() {
                 Smart locks with Adelaide installation included
               </h2>
               <p className="mt-5 text-base leading-7 text-zinc-400 md:text-lg">
-                Choose a supplied-and-installed Lockin smart lock, or book us to fit
+                Choose a supplied-and-installed smart lock, or book us to fit
                 a compatible lock you already own. We check your door before booking.
               </p>
             </div>
@@ -156,6 +155,9 @@ export default async function Home() {
         </div>
       </section>
 
+      <ContactForm mixedServices />
+      <HardJobs />
+
       {latestStories.length > 0 && (
         <section className="border-b border-zinc-900 bg-black py-16 md:py-24">
           <div className="mx-auto max-w-[1500px] px-5 md:px-8 xl:px-10">
@@ -172,7 +174,6 @@ export default async function Home() {
       <InstallationInclusions quoteHref="#quote" />
       <AudiencePathways />
       <FAQSection quoteHref="#quote" />
-      <ContactForm mixedServices />
     </main>
   );
 }

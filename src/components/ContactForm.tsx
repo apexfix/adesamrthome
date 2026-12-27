@@ -496,55 +496,7 @@ export function ContactForm({
         </div>}
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
-          <div className="enquiry-contact-options order-2 min-w-0 self-start border-t border-white/15 py-6 wrap-anywhere lg:order-1 lg:border-t-0 lg:py-8">
-            <SectionHeading className="text-xl font-bold text-white">Prefer to message us directly?</SectionHeading>
-            <p className="mt-2 max-w-[48ch] text-sm leading-6 text-zinc-400">Text {businessInfo.phoneDisplay} ({BUSINESS_HOURS.label}) or email door photos any time.</p>
-            <div className="mt-6 space-y-3">
-              <div className="flex items-center gap-2">
-              <a
-                href={`sms:${businessInfo.phoneInternational}?body=${encodeURIComponent("Hi ADE Smart Home, I would like a smart lock quote.")}`}
-                className="flex min-h-14 min-w-0 flex-1 items-center gap-3 border border-zinc-800 px-4 text-sm font-bold text-white transition-colors hover:border-[#c5a47e] hover:text-[#c5a47e]"
-              >
-                <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0">Text {businessInfo.phoneDisplay}</span>
-              </a>{" "}
-              <ContactCopyButton value={businessInfo.phone} label="Phone number" />
-              </div>
-              <div className="flex items-center gap-2">
-              <a
-                href={`mailto:${businessInfo.email}?subject=Door%20photos%20for%20installation%20check`}
-                className="flex min-h-14 min-w-0 flex-1 items-center gap-3 border border-zinc-800 px-4 text-sm font-bold text-white transition-colors hover:border-[#c5a47e] hover:text-[#c5a47e]"
-              >
-                <span aria-hidden="true"><Camera className="h-5 w-5" /></span>{" "}
-                <span className="min-w-0">Email door photos{" "}<span className="mt-1 block text-sm font-normal">{businessInfo.email}</span></span>
-              </a>{" "}
-              <ContactCopyButton value={businessInfo.email} label="Email address" />
-              </div>
-            </div>
-
-            <div className="mt-8 border-t border-zinc-800 pt-7">
-              <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-white">
-                Four helpful photo angles
-              </h3>
-              <ol className="mt-5 list-none space-y-4 text-sm leading-relaxed text-zinc-400">
-                {photoChecklist.map((photo, index) => (
-                  <li key={photo.title}>
-                    <strong className="mr-2 text-[#c5a47e]">{index + 1}.</strong>{" "}
-                    {photo.title}. {photo.detail}
-                  </li>
-                ))}
-              </ol>
-              <Link
-                href="/blog/smart-lock-door-compatibility-check"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#c5a47e] hover:text-white"
-              >
-                <span className="min-w-0">View door measurement guide</span>{" "}
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="enquiry-panel relative order-1 min-w-0 rounded-lg border p-5 md:p-9 lg:order-2">
+          <div className="enquiry-panel relative min-w-0 rounded-lg border p-5 md:p-9 lg:order-2">
             <SectionHeading className="break-words text-2xl font-bold text-white">
               {formData.product
                 ? `Ask about ${formData.product}`
@@ -838,6 +790,54 @@ export function ContactForm({
               </fieldset>
             </form>
           </div>
+          <div className="enquiry-contact-options min-w-0 self-start border-t border-white/15 py-6 wrap-anywhere lg:order-1 lg:border-t-0 lg:py-8">
+            <SectionHeading className="text-xl font-bold text-white">Prefer to message us directly?</SectionHeading>
+            <p className="mt-2 max-w-[48ch] text-sm leading-6 text-zinc-400">Text {businessInfo.phoneDisplay} ({BUSINESS_HOURS.label}) or email door photos any time.</p>
+            <div className="mt-6 space-y-3">
+              <div className="flex items-center gap-2">
+              <a
+                href={`sms:${businessInfo.phoneInternational}?body=${encodeURIComponent("Hi ADE Smart Home, I would like a smart lock quote.")}`}
+                className="flex min-h-14 min-w-0 flex-1 items-center gap-3 border border-zinc-800 px-4 text-sm font-bold text-white transition-colors hover:border-[#c5a47e] hover:text-[#c5a47e]"
+              >
+                <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="min-w-0">Text {businessInfo.phoneDisplay}</span>
+              </a>{" "}
+              <ContactCopyButton value={businessInfo.phone} label="Phone number" />
+              </div>
+              <div className="flex items-center gap-2">
+              <a
+                href={`mailto:${businessInfo.email}?subject=Door%20photos%20for%20installation%20check`}
+                className="flex min-h-14 min-w-0 flex-1 items-center gap-3 border border-zinc-800 px-4 text-sm font-bold text-white transition-colors hover:border-[#c5a47e] hover:text-[#c5a47e]"
+              >
+                <span aria-hidden="true"><Camera className="h-5 w-5" /></span>{" "}
+                <span className="min-w-0">Email door photos{" "}<span className="mt-1 block text-sm font-normal">{businessInfo.email}</span></span>
+              </a>{" "}
+              <ContactCopyButton value={businessInfo.email} label="Email address" />
+              </div>
+            </div>
+
+            <div className="mt-8 border-t border-zinc-800 pt-7">
+              <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-white">
+                Four helpful photo angles
+              </h3>
+              <ol className="mt-5 list-none space-y-4 text-sm leading-relaxed text-zinc-400">
+                {photoChecklist.map((photo, index) => (
+                  <li key={photo.title}>
+                    <strong className="mr-2 text-[#c5a47e]">{index + 1}.</strong>{" "}
+                    {photo.title}. {photo.detail}
+                  </li>
+                ))}
+              </ol>
+              <Link
+                href="/blog/smart-lock-door-compatibility-check"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#c5a47e] hover:text-white"
+              >
+                <span className="min-w-0">View door measurement guide</span>{" "}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

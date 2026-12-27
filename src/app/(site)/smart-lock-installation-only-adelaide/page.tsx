@@ -359,7 +359,7 @@ export default function InstallationOnlyPage() {
         </div>
       </section>
 
-      <InstallationInclusions />
+      <InstallationInclusions showInstallationOnlyPriceNote />
 
       <section className="border-b border-zinc-800 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
