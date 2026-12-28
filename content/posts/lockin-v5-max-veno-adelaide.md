@@ -25,7 +25,9 @@ On the door from the garage into the house, we fitted a **Lockin Veno** above th
 
 ## A closer look at the timber front door
 
-The black [Lockin V5 Max](/products/lockin-v5-max-smart-lock) has a grip built into the lock. Both doors also give you the option of a fingerprint, PIN or phone app. At the front door you can tap a compatible NFC card too.
+The black [Lockin V5 Max](/products/lockin-v5-max-smart-lock) has a grip built into the lock. The unit we supplied for this front door has a UV-resistant coating to help protect the black finish in the Australian sun.
+
+Both doors also give you the option of a fingerprint, PIN or phone app. At the front door you can tap a compatible NFC card too.
 
 ![Close-up of the V5 Max door edge with a bevelled latch, three rectangular locking bolts together and a separate lower privacy bolt](/img/installations/lockin-v5-max-veno-adelaide/bolts.webp)
 
