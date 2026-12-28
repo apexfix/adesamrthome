@@ -13,6 +13,16 @@ export interface InstallationProject {
 
 export const installationProjects: InstallationProject[] = [
   {
+    id: 117,
+    title: "From a lever handle to a black Lockin V5 Max",
+    suburb: "Adelaide",
+    description: "We replaced the lever on this Adelaide front door. See the original handle, the finished lock and the new latch up close.",
+    image: "/img/installations/lockin-v5-max-lever-handle-adelaide/finished.webp",
+    category: "V5 Max",
+    productSlug: "lockin-v5-max-smart-lock",
+    storySlug: "lockin-v5-max-lever-handle-adelaide",
+  },
+  {
     id: 101,
     title: "Lockin V5 Max on a 63 mm Timber Door",
     suburb: "Adelaide",

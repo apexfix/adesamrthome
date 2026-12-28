@@ -98,7 +98,7 @@ export async function GET() {
   // Keep explicit release dates as a floor for source archives and shallow builds.
   const catalogueDate = latestDate("2026-12-04", process.env.SITEMAP_CATALOGUE_DATE);
   const contactDate = latestDate("2026-12-20", process.env.SITEMAP_CONTACT_DATE);
-  const blogDate = latestDate("2026-12-04", process.env.SITEMAP_BLOG_DATE);
+  const blogDate = latestDate("2026-12-28", process.env.SITEMAP_BLOG_DATE);
   const staticPages = [
     xmlUrl(
       `${siteUrl}/`,
@@ -120,7 +120,7 @@ export async function GET() {
     xmlUrl(`${siteUrl}/property-manager-smart-lock-installation-adelaide`, siteLastModified, [installationImages.s50m]),
     xmlUrl(`${siteUrl}/new-home-smart-lock-installation-adelaide`, siteLastModified, ["/img/products/lockin-v5-max/real-install-02.jpg"]),
     xmlUrl(`${siteUrl}/blog`, blogDate),
-    xmlUrl(`${siteUrl}/gallery`, latestDate("2026-11-24", process.env.SITEMAP_GALLERY_DATE), installationProjects.map(project => project.image)),
+    xmlUrl(`${siteUrl}/gallery`, latestDate("2026-12-28", process.env.SITEMAP_GALLERY_DATE), installationProjects.map(project => project.image)),
     xmlUrl(`${siteUrl}/contact`, contactDate),
     xmlUrl(`${siteUrl}/privacy-policy`, latestDate("2026-12-20", process.env.SITEMAP_POLICY_DATE)),
     xmlUrl(`${siteUrl}/delivery-and-returns`, latestDate("2026-12-04", process.env.SITEMAP_WARRANTY_DATE)),

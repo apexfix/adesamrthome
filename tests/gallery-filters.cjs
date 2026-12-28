@@ -39,7 +39,9 @@ fs.mkdirSync(output, { recursive: true });
     await assert.rejects(() => GalleryPage({ searchParams: Promise.resolve(params) }));
     checks++;
   }
-  source.installationProjects = [{ ...real[0], suburb: 'Fixture A' }, { ...real[1], suburb: 'Fixture B' }];
+  const otherModel = real.find(project => project.category !== real[0].category);
+  assert.ok(otherModel, 'The empty-result fixture needs two different lock models');
+  source.installationProjects = [{ ...real[0], suburb: 'Fixture A' }, { ...otherModel, suburb: 'Fixture B' }];
   const params = { model: real[0].category, suburb: 'Fixture B' };
   assert.equal(selectGallery(source.installationProjects, params).valid, true);
   assert.equal(selectGallery(source.installationProjects, params).results.length, 0);
