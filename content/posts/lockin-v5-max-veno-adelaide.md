@@ -11,13 +11,13 @@ suburb: "Adelaide"
 author: "ADE Smart Home Installation Team"
 ---
 
-Head out for a walk and you’ll probably come back through the front door. Drive home with the shopping and the first lock you reach is the one between the garage and the house. We fitted palm vein readers to both doors at this Adelaide home.
+Head out for a walk and you’ll probably come back through the front door. Drive home with the shopping and the first lock you reach is the one between the garage and the house. We fitted locks with palm recognition to both doors at this Adelaide home.
 
 ![Black Lockin V5 Max with its keypad lit on a grooved timber front door in Adelaide](/img/installations/lockin-v5-max-veno-adelaide/front.webp)
 
 ## One hand free is enough
 
-With a bag in one hand, hold your other palm in front of the reader. It checks the pattern of veins under your skin against a palm you’ve enrolled on that lock. You can leave your keys at home and your phone in your pocket.
+With a bag in one hand, hold your other palm in front of the reader. Once it recognises your enrolled palm, the lock releases. You can leave your keys at home and your phone in your pocket.
 
 On the door from the garage into the house, we fitted a **Lockin Veno** above the black lever. Once the deadbolt retracts, press the lever as usual. Each family member can enrol on both locks, so there’s no need to share a PIN.
 
