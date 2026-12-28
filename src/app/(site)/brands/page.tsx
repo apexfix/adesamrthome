@@ -9,12 +9,12 @@ import { siteUrl } from "@/lib/seoData";
 export const metadata: Metadata = {
   title: "Smart Lock Brands Adelaide",
   description:
-    "Compare Lockin and Kaadas smart locks available with professional Adelaide installation and a free door compatibility check.",
+    "Compare ORVIBO, Lockin and Kaadas smart locks available with professional Adelaide installation and a free door compatibility check.",
   alternates: { canonical: `${siteUrl}/brands` },
   openGraph: {
     title: "Smart Lock Brands Adelaide | ADE Smart Home",
     description:
-      "Compare the Lockin and Kaadas ranges available with professional smart lock installation across Adelaide.",
+      "Compare ORVIBO, Lockin and Kaadas ranges available with professional smart lock installation across Adelaide.",
     url: `${siteUrl}/brands`,
     siteName: "ADE Smart Home",
     images: [{ url: "/img/og/ade-smart-home-adelaide.jpg", width: 1200, height: 630, alt: "Smart lock brands installed in Adelaide" }],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Smart Lock Brands Adelaide",
-    description: "Compare Lockin and Kaadas smart locks, lock-only options and Adelaide installation packages from ADE Smart Home.",
+    description: "Compare ORVIBO, Lockin and Kaadas smart locks and Adelaide installation packages from ADE Smart Home.",
     images: ["/img/og/ade-smart-home-adelaide.jpg"],
   },
 };
@@ -78,7 +78,7 @@ export default async function BrandsPage() {
           </p>
         </header>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {brands.map((brand) => {
             const image = brand.products[0]?.images?.[0];
             return (

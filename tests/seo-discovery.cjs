@@ -37,6 +37,12 @@
     assert.ok(dateOf('/gallery') >= '2026-11-24');
     assert.ok(dateOf('/products') >= '2026-12-04');
     assert.ok(dateOf('/products/lockin-veno-pro-smart-lock') >= dateOf('/products'));
+    assert.ok(dateOf('/brands/orvibo') >= '2026-12-28');
+    const orviboPage = await page.request.get(`${base}/brands/orvibo`);
+    assert.equal(orviboPage.status(), 200);
+    const orviboHtml = await orviboPage.text();
+    assert.ok(orviboHtml.includes('/products/orvibo-s2-smart-lock-installation-adelaide'));
+    assert.ok(orviboHtml.includes('/products/orvibo-c1-smart-lock-installation-adelaide'));
     for (const slug of ['orvibo-c1-smart-lock-installation-adelaide', 'orvibo-s2-smart-lock-installation-adelaide']) {
       const entry = entries.find(item => item.url === `${site}/products/${slug}`);
       assert.ok(entry.date >= dateOf('/products'));

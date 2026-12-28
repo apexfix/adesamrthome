@@ -136,6 +136,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           </section>
         )}
         <nav aria-label="Product guides" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-zinc-800 pt-6 text-sm text-[#d9b98f]">
+          <Link prefetch={false} href="/brands/orvibo" className="inline-flex min-h-11 items-center underline underline-offset-4">ORVIBO range</Link>{" "}
           <Link prefetch={false} href="/brands/lockin" className="inline-flex min-h-11 items-center underline underline-offset-4">Lockin range</Link>{" "}
           <Link prefetch={false} href="/brands/kaadas" className="inline-flex min-h-11 items-center underline underline-offset-4">Kaadas range</Link>
         </nav>

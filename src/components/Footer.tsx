@@ -27,6 +27,7 @@ const exploreLinks = [
 ];
 const moreLinks = [
   ["/", "Home"],
+  ["/brands/orvibo", "ORVIBO Smart Locks"],
   ["/brands/lockin", "Lockin Smart Locks"],
   ["/brands/kaadas", "Kaadas Smart Locks"],
   ["/service-areas", "Adelaide Service Areas"],

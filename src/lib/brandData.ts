@@ -1,7 +1,7 @@
 import type { Product } from "@/types";
 
 export interface SmartLockBrand {
-  slug: "lockin" | "kaadas";
+  slug: "orvibo" | "lockin" | "kaadas";
   name: string;
   title: string;
   description: string;
@@ -12,6 +12,37 @@ export interface SmartLockBrand {
 }
 
 export const smartLockBrandPages: SmartLockBrand[] = [
+  {
+    slug: "orvibo",
+    name: "ORVIBO",
+    title: "ORVIBO Smart Locks Adelaide",
+    description:
+      "Compare ORVIBO S2 and C1 smart locks with standard Adelaide installation included. See installed package prices and request a free door compatibility check.",
+    introduction:
+      "ADE Smart Home supplies and installs the ORVIBO S2 and C1 across Adelaide metro. Both are listed as installed packages. Compare the models and send photos of your door before booking so we can check the lock body and frame clearance.",
+    selectionGuidance:
+      "Choose by the handle style, access methods and the space available on your door. We check both door faces, the existing lock body, door edge and frame before confirming a model and installation scope.",
+    highlights: [
+      "S2 and C1 installed packages listed with clear prices",
+      "Fingerprint, PIN and card access on the listed models",
+      "Free remote door-photo compatibility assessment",
+      "Adelaide installation and setup included in the standard package",
+    ],
+    faqs: [
+      {
+        question: "Does the ORVIBO price include installation in Adelaide?",
+        answer: "The S2 and C1 listings show the standard Adelaide installation package price. We confirm door compatibility and quote any non-standard door work before booking.",
+      },
+      {
+        question: "How do I choose between the ORVIBO S2 and C1?",
+        answer: "Start with the handle style and the access features on each product page. Send photos of both sides of your door, its edge and frame so we can recommend the model that suits the existing cut-out.",
+      },
+      {
+        question: "Can you check whether an ORVIBO lock fits my door before I book?",
+        answer: "Yes. Send clear door and existing-lock photos for a free remote fit check. We confirm the installation scope before booking.",
+      },
+    ],
+  },
   {
     slug: "lockin",
     name: "Lockin",
