@@ -13,6 +13,16 @@ export interface InstallationProject {
 
 export const installationProjects: InstallationProject[] = [
   {
+    id: 118,
+    title: "The doorstep view on a Lockin S6 Max",
+    suburb: "Adelaide",
+    description: "See where a parcel would appear on the indoor screen. Our toolbox is in the same spot in one of these photos.",
+    image: "/img/installations/lockin-s6-max-parcel-view-adelaide/outside.webp",
+    category: "S6 Max",
+    productSlug: "lockin-s6-max-smart-lock",
+    storySlug: "lockin-s6-max-parcel-view-adelaide",
+  },
+  {
     id: 117,
     title: "From a lever handle to a black Lockin V5 Max",
     suburb: "Adelaide",
