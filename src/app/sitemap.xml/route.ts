@@ -103,7 +103,7 @@ export async function GET() {
     xmlUrl(
       `${siteUrl}/`,
       latestDate(contactDate, catalogueDate, blogDate, process.env.SITEMAP_HOME_DATE),
-      ["/img/hero/lockin-v5max-composition-v1.webp", "/img/hero/lockin-x9-composition-v1.webp",
+      ["/img/products/orvibo-s2/orvibo-s2-official-detail.png", "/img/hero/lockin-v5max-composition-v1.webp", "/img/hero/lockin-x9-composition-v1.webp",
         "/img/installations/lockin-v5-max-63mm-timber-door-adelaide/lockin-v5-max-black-63mm-timber-door.webp"],
     ),
     xmlUrl(`${siteUrl}/products`, catalogueDate),

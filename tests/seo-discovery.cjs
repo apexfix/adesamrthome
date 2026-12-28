@@ -18,7 +18,8 @@
       }));
     }, await sitemap.text());
     const home = entries.find(entry => entry.url === `${site}/`);
-    assert.equal(home.images.length, 3);
+    assert.equal(home.images.length, 4);
+    assert.ok(home.images.some(image => image.endsWith('/img/products/orvibo-s2/orvibo-s2-official-detail.png')));
     const homeHtml = await (await page.request.get(base)).text();
     for (const image of home.images) {
       assert.ok(homeHtml.includes(new URL(image).pathname), `Image absent from homepage: ${image}`);
