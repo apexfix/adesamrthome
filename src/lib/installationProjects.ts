@@ -13,6 +13,16 @@ export interface InstallationProject {
 
 export const installationProjects: InstallationProject[] = [
   {
+    id: 119,
+    title: "Palm entry at the front door and through the garage",
+    suburb: "Adelaide",
+    description: "We fitted a black Lockin V5 Max to the timber front door and a Veno above the lever on the door from the garage into the house.",
+    image: "/img/installations/lockin-v5-max-veno-adelaide/front.webp",
+    category: "V5 Max",
+    productSlug: "lockin-v5-max-smart-lock",
+    storySlug: "lockin-v5-max-veno-adelaide",
+  },
+  {
     id: 118,
     title: "The doorstep view on a Lockin S6 Max",
     suburb: "Adelaide",
