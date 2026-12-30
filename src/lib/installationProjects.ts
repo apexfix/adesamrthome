@@ -13,6 +13,16 @@ export interface InstallationProject {
 
 export const installationProjects: InstallationProject[] = [
   {
+    id: 120,
+    title: "A peephole in the old pull handle hole",
+    suburb: "Adelaide",
+    description: "We fitted a black Lockin V5 Max to a timber door and used the old handle’s top fixing hole for a peephole.",
+    image: "/img/installations/lockin-v5-max-pull-handle-peephole-adelaide/after.webp",
+    category: "V5 Max",
+    productSlug: "lockin-v5-max-smart-lock",
+    storySlug: "lockin-v5-max-pull-handle-peephole-adelaide",
+  },
+  {
     id: 119,
     title: "Palm entry at the front door and through the garage",
     suburb: "Adelaide",
