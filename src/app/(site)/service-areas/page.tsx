@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, DoorOpen, Mail, MapPin, MessageSquareText, Wrench } from "lucide-react";
-import { businessInfo, serviceAreas, siteUrl } from "@/lib/seoData";
+import { businessInfo, INSTALL_ONLY_PRICES, serviceAreas, siteUrl } from "@/lib/seoData";
 
 const pageUrl = `${siteUrl}/service-areas`;
 
@@ -268,7 +268,7 @@ export default function ServiceAreasPage() {
               <article className="bg-black p-7">
                 <Wrench className="h-7 w-7 text-[#d9b98f]" strokeWidth={1.6} aria-hidden="true" />
                 <h3 className="mt-5 text-xl font-black">Installation only</h3>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">Customer-supplied compatible compact locks from $200 and full-size 6068 locks from $350.</p>
+                <p className="mt-3 text-sm leading-6 text-zinc-400">Bring your own lock. Deadbolt ${INSTALL_ONLY_PRICES.deadbolt} · Mortise ${INSTALL_ONLY_PRICES.mortise}.</p>
                 <Link href="/smart-lock-installation-only-adelaide" className="mt-6 inline-flex items-center gap-2 text-sm font-bold hover:text-[#d9b98f]">
                   View installation pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>

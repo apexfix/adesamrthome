@@ -151,7 +151,7 @@ const packages = featured.map(item => {
 }).sort((a, b) => a.price - b.price);
 
 const fromPrice = packages[0].price;
-const { compact, mortise } = INSTALL_ONLY_PRICES;
+const { deadbolt, mortise } = INSTALL_ONLY_PRICES;
 
 export const metadata: Metadata = {
   title: `Smart Locks Adelaide | Installed from $${fromPrice}`,
@@ -418,7 +418,7 @@ export default function SupplyInstallationPage() {
               href="/smart-lock-installation-only-adelaide"
               className="inline-flex min-h-12 items-center justify-center gap-2 px-4 text-sm font-bold text-white hover:text-[#d9b98f]"
             >
-              Already bought a lock? Fitting from ${compact}
+              Already bought a lock? Fitting from ${deadbolt}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>{" "}
             <a
@@ -435,8 +435,8 @@ export default function SupplyInstallationPage() {
               `Supply + install from $${fromPrice}`,
               "Lock + standard installation",
               "ORVIBO, Lockin and Kaadas",
-              `Compact lock fitting $${compact}`,
-              `Standard 6068 fitting $${mortise}`,
+              `Deadbolt fitting $${deadbolt}`,
+              `Mortise fitting $${mortise}`,
             ].map(
               (item) => (
                 <span key={item} className="inline-flex items-center gap-2">
@@ -561,8 +561,8 @@ export default function SupplyInstallationPage() {
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-300">
               Bought a Lockin, Philips, Aqara, Yale, Eufy or another smart lock elsewhere? Send
-              the exact model listing and clear photos of your door. Compact lock fitting
-              is ${compact} and full-size standard 6068 mortise fitting is ${mortise}, subject to a compatibility check.
+              the exact model listing and clear photos of your door. Deadbolt fitting
+              is ${deadbolt} and mortise fitting is ${mortise}, subject to a compatibility check.
               We confirm the installation scope before booking.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -599,7 +599,7 @@ export default function SupplyInstallationPage() {
               ],
               [
                 "Clear installation pricing",
-                `Compact locks cost $${compact} to fit. Standard full-size 6068 mortise fitting costs $${mortise} after a door check.`,
+                `Standard fitting costs $${deadbolt} for a deadbolt or $${mortise} for a mortise lock, subject to a door check.`,
               ],
             ].map(([title, detail]) => (
               <article key={title} className="bg-zinc-950 p-6">

@@ -12,10 +12,10 @@ const pathways = [
     action: "See supply + install packages",
   },
   {
-    from: `$${INSTALL_ONLY_PRICES.compact}`,
+    from: `$${INSTALL_ONLY_PRICES.deadbolt}`,
     title: "Installation only, for a lock you already own",
     description:
-      `Bought a lock online or overseas? Send us the model and door photos and we confirm it suits your door before booking. $${INSTALL_ONLY_PRICES.compact} for a compact lock, $${INSTALL_ONLY_PRICES.mortise} for a full-size mortise lock (standard 6068). Lock not included.`,
+      `Deadbolt $${INSTALL_ONLY_PRICES.deadbolt} · Mortise $${INSTALL_ONLY_PRICES.mortise}. We install compatible smart locks from Lockin and all other brands. Send your model and door photos for a free fit check. Lock not included.`,
     href: "/smart-lock-installation-only-adelaide",
     action: "View installation-only service",
   },

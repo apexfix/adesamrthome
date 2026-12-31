@@ -62,7 +62,7 @@ export const WARRANTY_SUMMARY =
 
 /** Supply + install package price shown in the hero and schema. */
 export const PACKAGE_FROM_PRICE = 599;
-export const INSTALL_ONLY_PRICES = { compact: 200, mortise: 350 };
+export const INSTALL_ONLY_PRICES = { deadbolt: 199, mortise: 349 };
 
 
 export const socialProfiles = [

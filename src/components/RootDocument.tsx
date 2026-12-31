@@ -36,10 +36,10 @@ export const localBusinessSchema = {
   logo: `${siteUrl}/img/logo.png`,
   telephone: businessInfo.phoneInternational,
   email: businessInfo.email,
-  priceRange: `A$${INSTALL_ONLY_PRICES.compact}–A$1,350`,
+  priceRange: `A$${INSTALL_ONLY_PRICES.deadbolt}–A$1,350`,
   currenciesAccepted: "AUD",
   description:
-    `Smart lock supply and installation across ${SERVICE_AREA_LABEL}. Supply + install packages from A$${PACKAGE_FROM_PRICE}, installation-only from A$${INSTALL_ONLY_PRICES.compact}, free remote door check and no deposit.`,
+    `Smart lock supply and installation across ${SERVICE_AREA_LABEL}. Supply + install packages from A$${PACKAGE_FROM_PRICE}, installation-only from A$${INSTALL_ONLY_PRICES.deadbolt}, free remote door check and no deposit.`,
   address: {
     "@type": "PostalAddress",
     ...(businessInfo.streetAddress ? { streetAddress: businessInfo.streetAddress } : {}),
@@ -81,14 +81,14 @@ export const localBusinessSchema = {
     },
     {
       "@type": "Offer",
-      name: "Smart lock installation only (compact lock)",
-      price: INSTALL_ONLY_PRICES.compact,
+      name: "Smart lock installation only (Deadbolt)",
+      price: INSTALL_ONLY_PRICES.deadbolt,
       priceCurrency: "AUD",
       url: `${siteUrl}/smart-lock-installation-only-adelaide`,
     },
     {
       "@type": "Offer",
-      name: "Smart lock installation only (full-size mortise lock)",
+      name: "Smart lock installation only (Mortise)",
       price: INSTALL_ONLY_PRICES.mortise,
       priceCurrency: "AUD",
       url: `${siteUrl}/smart-lock-installation-only-adelaide`,

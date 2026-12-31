@@ -74,7 +74,7 @@ export function ProductCard({
               {!hasPrice
                 ? "Quote Required"
                 : isService
-                  ? "Installation from"
+                  ? serviceOptions[0]?.name || "Installation from"
                 : priceIncludesInstallation
                     ? "Installed Package"
                     : "Lock Only"}
@@ -98,7 +98,7 @@ export function ProductCard({
             )}
             {isService && standardMortisePrice && (
               <p className="mt-2 text-sm leading-5 text-zinc-300">
-                Standard 6068 mortise{" "}
+                {serviceOptions[1]?.name}{" "}
                 <span className="font-bold text-white">${standardMortisePrice}</span>
               </p>
             )}

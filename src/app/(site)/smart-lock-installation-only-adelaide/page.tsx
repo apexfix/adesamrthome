@@ -15,19 +15,19 @@ import {
 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { InstallationInclusions } from "@/components/InstallationInclusions";
-import { businessInfo, siteUrl } from "@/lib/seoData";
+import { businessInfo, INSTALL_ONLY_PRICES, siteUrl } from "@/lib/seoData";
 
 const pageUrl = `${siteUrl}/smart-lock-installation-only-adelaide`;
 
 export const metadata: Metadata = {
-  title: "Smart Lock Installation Only Adelaide from $200",
+  title: `Smart Lock Installation Only Adelaide from $${INSTALL_ONLY_PRICES.deadbolt}`,
   description:
-    "Adelaide smart lock installation only: $200 for compatible compact locks or $350 for full-size locks with a standard 6068 mortise. Lock not included.",
+    `Smart lock installation in Adelaide. Deadbolt $${INSTALL_ONLY_PRICES.deadbolt}, Mortise $${INSTALL_ONLY_PRICES.mortise}. Lockin and all other brands. Bring your own lock and send door photos for a free fit check.`,
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Customer-Supplied Smart Lock Installation Adelaide",
     description:
-      "Installation only: $200 for compatible compact locks and $350 for full-size locks with a standard 6068 mortise. Send door photos before booking.",
+      `Deadbolt $${INSTALL_ONLY_PRICES.deadbolt}, Mortise $${INSTALL_ONLY_PRICES.mortise}. Installation only for compatible Lockin smart locks and all other brands. Send door photos before booking.`,
     url: pageUrl,
     siteName: "ADE Smart Home",
     images: [
@@ -43,19 +43,19 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smart Lock Installation Only Adelaide from $200",
+    title: `Smart Lock Installation Only Adelaide from $${INSTALL_ONLY_PRICES.deadbolt}`,
     description:
-      "$200 compact-lock and $350 standard 6068 mortise installation for compatible customer-supplied smart locks across Adelaide.",
+      `Bring your own smart lock. Deadbolt installation $${INSTALL_ONLY_PRICES.deadbolt}, Mortise installation $${INSTALL_ONLY_PRICES.mortise} across Adelaide.`,
     images: ["/img/products/lockin-v5-max/real-install-04.jpg"],
   },
 };
 
 const installationOptions = [
   {
-    name: "Compact smart lock / small lock body",
-    price: 200,
+    name: "Deadbolt",
+    price: INSTALL_ONLY_PRICES.deadbolt,
     description:
-      "Standard installation for a compatible compact keypad, fingerprint or lever-handle smart lock.",
+      "For a standalone smart deadbolt, usually fitted separately from your door handle.",
     points: [
       "Customer supplies the smart lock",
       "Standard fitting and alignment",
@@ -63,13 +63,13 @@ const installationOptions = [
     ],
   },
   {
-    name: "Full-size smart lock / standard 6068 mortise",
-    price: 350,
+    name: "Mortise",
+    price: INSTALL_ONLY_PRICES.mortise,
     description:
-      "Standard installation for a compatible full-size push-pull, camera or biometric smart lock using a 6068 mortise.",
+      "For a smart lock with a mortise case that fits into a pocket in the edge of the door.",
     points: [
       "Customer supplies the smart lock",
-      "Standard 6068 mortise preparation and fitting",
+      "Standard mortise preparation and fitting",
       "Testing, alignment and basic setup",
     ],
   },
@@ -130,12 +130,12 @@ const faqs = [
   {
     question: "How much does installation-only service cost?",
     answer:
-      "A compatible compact smart lock or small lock body is $200 for standard installation. A compatible full-size smart lock using a standard 6068 mortise is $350 for standard installation. Door material, existing holes and any non-standard cutting, repair work or extra parts are reviewed before booking.",
+      `Standard installation costs $${INSTALL_ONLY_PRICES.deadbolt} for a deadbolt or $${INSTALL_ONLY_PRICES.mortise} for a mortise lock. You supply the lock. Door material, existing holes and any non-standard cutting, repair work or extra parts are reviewed before booking.`,
   },
   {
-    question: "What is the difference between the $200 and $350 installation options?",
+    question: "How do I know whether I need deadbolt or mortise installation?",
     answer:
-      "The $200 option is for compatible compact smart locks with a smaller lock body and a simpler standard fitting scope. The $350 option is for compatible full-size smart locks using a standard 6068 mortise, which requires more door preparation and fitting work. We confirm the correct option from the exact lock model and door photos.",
+      "A standalone deadbolt usually sits above a separate handle. A mortise lock has a recessed case in the door edge and can also include a deadbolt. We confirm the correct option from the exact lock model and door photos.",
   },
   {
     question: "Can you install imported Chinese smart locks?",
@@ -260,8 +260,7 @@ export default function InstallationOnlyPage() {
             <span className="block text-[#d9b98f]">Adelaide</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-200 md:text-lg">
-            Already bought your lock? We install compatible customer-supplied models across
-            Adelaide. Send the model and door photos for a compatibility check and a confirmed installation quote.
+            Already bought a smart lock? We install compatible models from Lockin and all other brands across Adelaide. Send the model and door photos for a compatibility check and a confirmed installation quote.
           </p>
 
           <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
@@ -286,8 +285,8 @@ export default function InstallationOnlyPage() {
 
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-xs text-zinc-200">
             {[
-              "Compact lock installation $200",
-              "Standard 6068 mortise installation $350",
+              `Deadbolt $${INSTALL_ONLY_PRICES.deadbolt}`,
+              `Mortise $${INSTALL_ONLY_PRICES.mortise}`,
               "Compatibility checked first",
               "No upfront payment",
             ].map(

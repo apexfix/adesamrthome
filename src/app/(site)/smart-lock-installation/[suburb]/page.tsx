@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
-import { businessInfo, serviceAreas, siteUrl } from "@/lib/seoData";
+import { businessInfo, INSTALL_ONLY_PRICES, serviceAreas, siteUrl } from "@/lib/seoData";
 
 type PageProps = { params: Promise<{ suburb: string }> };
 
@@ -62,7 +62,7 @@ const localPageDetails: Record<string, LocalPageDetail> = {
     summary:
       "Professional smart lock installation for Prospect family homes, rentals and renovated front doors across the inner north.",
     doorFocus:
-      "Prospect properties can have a mix of original and newer door hardware. We compare the current cut-out, backset, door edge and frame before selecting a compact or full-size lock.",
+      "Prospect properties can have a mix of original and newer door hardware. We compare the current cut-out, backset, door edge and frame before recommending a deadbolt or mortise lock.",
     propertyFocus:
       "Common service routes include home upgrades, rental access, keyless family entry and customer-supplied lock installation.",
     relatedSlugs: ["adelaide-cbd", "mawson-lakes", "west-lakes"],
@@ -92,7 +92,7 @@ const localPageDetails: Record<string, LocalPageDetail> = {
     summary:
       "Smart lock installation for Modbury family homes, suburban properties and nearby north-eastern Adelaide areas.",
     doorFocus:
-      "We check the current latch or mortise, door thickness and any nearby screen door. These measurements determine whether a compact lever lock or full-size smart lock is the better fit.",
+      "We check the current latch or mortise, door thickness and any nearby screen door. These measurements determine whether a deadbolt or mortise lock will fit.",
     propertyFocus:
       "Available routes include supplied packages, replacement of compatible existing hardware and installation-only for customer-purchased locks.",
     relatedSlugs: ["paradise", "mawson-lakes", "burnside"],
@@ -188,7 +188,7 @@ const localPageEnhancements: Record<string, LocalPageEnhancement> = {
     ],
     localQuestion: "Can a smart lock be fitted to an older or character-style door in Norwood?",
     localAnswer:
-      "Possibly. Older doors often have non-standard holes, mortises or decorative hardware, so the cleanest result depends on what is already there. We review both faces, the door edge and measurements before recommending a compact or full-size option.",
+      "Possibly. Older doors often have non-standard holes, mortises or decorative hardware, so the cleanest result depends on what is already there. We review both faces, the door edge and measurements before recommending a suitable lock.",
   },
   prospect: {
     imageAlt: "Video smart lock installed on a family home entry near Prospect",
@@ -230,9 +230,9 @@ const localPageEnhancements: Record<string, LocalPageEnhancement> = {
       "Show the existing latch or mortise and frame strike because worn alignment may need attention before automatic locking is reliable.",
       "If you already bought a lock, send the exact model and all supplied parts so compatibility can be checked before travel is booked.",
     ],
-    localQuestion: "How do I choose between a compact and full-size smart lock in Modbury?",
+    localQuestion: "How do I choose between a smart deadbolt and a mortise lock in Modbury?",
     localAnswer:
-      "The existing lock cut-out, door thickness, frame and screen-door clearance usually decide the practical option. A compact lock may suit a simpler replacement, while a full-size mortise model needs more door space and installation work.",
+      "The existing lock cut-out, door thickness, frame and screen-door clearance usually decide the practical option. A standalone deadbolt usually sits above a separate handle. A mortise lock needs a pocket in the edge of the door.",
   },
   burnside: {
     imageAlt: "Premium face-recognition smart lock installed on a timber entry near Burnside",
@@ -311,8 +311,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const detail = localPageDetails[area.slug];
   const enhancement = localPageEnhancements[area.slug];
-  const title = `Smart Lock Installation ${area.name} from $200`;
-  const description = `Smart lock installation in ${area.name} and nearby suburbs. Installation-only from $200, supplied packages from $599 and free door photo checks.`;
+  const title = `Smart Lock Installation ${area.name} from $${INSTALL_ONLY_PRICES.deadbolt}`;
+  const description = `Smart lock installation in ${area.name} and nearby suburbs. Installation-only from $${INSTALL_ONLY_PRICES.deadbolt}, supplied packages from $599 and free door photo checks.`;
   const image = detail?.image ?? "/img/products/lockin-x9/real-install-02.jpg";
 
   return {
@@ -364,7 +364,7 @@ export default async function SuburbSmartLockPage({ params }: PageProps) {
     {
       question: "Can you install a smart lock that I already purchased?",
       answer:
-        "Yes, if the model is complete, functional and compatible with your door. Standard installation is $200 for a compatible compact lock or $350 for a full-size lock using a standard 6068 mortise.",
+        `Yes, if the model is complete, functional and compatible with your door. We install Lockin and all other brands. Standard fitting costs $${INSTALL_ONLY_PRICES.deadbolt} for a deadbolt or $${INSTALL_ONLY_PRICES.mortise} for a mortise lock.`,
     },
     {
       question: "Can you supply the smart lock as well?",
@@ -405,19 +405,19 @@ export default async function SuburbSmartLockPage({ params }: PageProps) {
     offers: [
       {
         "@type": "Offer",
-        name: "Compact smart lock standard installation",
-        price: "200",
+        name: "Deadbolt installation",
+        price: String(INSTALL_ONLY_PRICES.deadbolt),
         priceCurrency: "AUD",
         url: `${siteUrl}/smart-lock-installation-only-adelaide`,
-        itemOffered: { "@type": "Service", name: `Compact Smart Lock Installation in ${area.name}` },
+        itemOffered: { "@type": "Service", name: `Deadbolt Installation in ${area.name}` },
       },
       {
         "@type": "Offer",
-        name: "Full-size smart lock standard 6068 mortise installation",
-        price: "350",
+        name: "Mortise installation",
+        price: String(INSTALL_ONLY_PRICES.mortise),
         priceCurrency: "AUD",
         url: `${siteUrl}/smart-lock-installation-only-adelaide`,
-        itemOffered: { "@type": "Service", name: `Full-Size Smart Lock Installation in ${area.name}` },
+        itemOffered: { "@type": "Service", name: `Mortise Installation in ${area.name}` },
       },
     ],
   };
@@ -484,7 +484,7 @@ export default async function SuburbSmartLockPage({ params }: PageProps) {
             </a>
           </div>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/25 pt-5 text-xs text-zinc-200">
-            {["Installation only from $200", "Supply + install from $599", "Door compatibility checked first"].map((item) => (
+            {[`Installation only from $${INSTALL_ONLY_PRICES.deadbolt}`, "Supply + install from $599", "Door compatibility checked first"].map((item) => (
               <span key={item} className="inline-flex items-center gap-2">
                 <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> {item}
               {" "}</span>
@@ -519,11 +519,11 @@ export default async function SuburbSmartLockPage({ params }: PageProps) {
             </article>
             <article className="border-t border-zinc-800 py-9 md:border-l md:border-t-0 md:py-12 md:pl-10">
               <Wrench className="h-8 w-8 text-[#d9b98f]" strokeWidth={1.6} aria-hidden="true" />
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[#d9b98f]">From $200</p>
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[#d9b98f]">From ${INSTALL_ONLY_PRICES.deadbolt}</p>
               <h3 className="mt-3 text-2xl font-black">Install a lock you already own</h3>
               <p className="mt-4 max-w-xl text-base leading-7 text-zinc-300">
-                Compatible compact smart lock installation is $200. Full-size smart lock installation
-                with a standard 6068 mortise is $350. The customer supplies the lock.
+                Deadbolt ${INSTALL_ONLY_PRICES.deadbolt} · Mortise ${INSTALL_ONLY_PRICES.mortise}. You supply the lock.
+                We check the model and door before booking.
               </p>
               <Link href="/smart-lock-installation-only-adelaide" className="mt-6 inline-flex items-center gap-2 text-sm font-bold hover:text-[#d9b98f]">
                 View installation-only pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />

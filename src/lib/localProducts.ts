@@ -1,3 +1,8 @@
+import { INSTALL_ONLY_PRICES } from "./seoData";
+
+const deadboltCents = String(INSTALL_ONLY_PRICES.deadbolt * 100);
+const mortiseCents = String(INSTALL_ONLY_PRICES.mortise * 100);
+
 const v5MaxImages = [
   { src: "/img/products/lockin-v5-max/gallery/v5-max-gallery-01-df7c5c67ef5c.png", alt: "Black Lockin V5 Max exterior and interior panels with indoor display" },
   { src: "/img/products/lockin-v5-max/gallery/v5-max-gallery-02-25813db68c23.png", alt: "Silver Lockin V5 Max exterior and interior panels with indoor display" },
@@ -279,14 +284,14 @@ export const localProducts = [
     kind: "service" as const,
     pinned: true,
     short_description:
-      "Already purchased a smart lock? ADE Smart Home installs compatible customer-supplied smart locks across Adelaide, with clear standard pricing for compact and full-size mortise models.",
+      `Already bought a smart lock? We install compatible models from Lockin and all other brands across Adelaide. Standard fitting costs $${INSTALL_ONLY_PRICES.deadbolt} for a deadbolt or $${INSTALL_ONLY_PRICES.mortise} for a mortise lock.`,
     description: `
       <h2>Already Have a Smart Lock?</h2>
       <p>You can purchase a compatible smart lock from another retailer and ask ADE Smart Home to install it. We work with many fingerprint, keypad, lever-handle, push-pull, camera and imported smart lock models across Adelaide.</p>
       <h2>Standard Installation Prices</h2>
       <ul>
-        <li><strong>Compact smart lock or small lock body: A$200 installation.</strong></li>
-        <li><strong>Full-size smart lock with a standard 6068 mortise: A$350 installation.</strong></li>
+        <li><strong>Deadbolt installation — A$${INSTALL_ONLY_PRICES.deadbolt}</strong></li>
+        <li><strong>Mortise installation — A$${INSTALL_ONLY_PRICES.mortise}</strong></li>
       </ul>
       <p>These prices cover standard installation only. The smart lock is supplied by the customer and is not included. Extra parts, repairs, unusual door preparation, non-standard lock bodies or custom metalwork will be explained and quoted before booking.</p>
       <h2>Free Compatibility Check Before Booking</h2>
@@ -303,13 +308,14 @@ export const localProducts = [
       { id: 19, name: "Installation Only", slug: "installation-only" },
       { id: 20, name: "Adelaide", slug: "adelaide" },
       { id: 21, name: "Customer Supplied Lock", slug: "customer-supplied-lock" },
-      { id: 22, name: "6068 Mortise", slug: "6068-mortise" },
+      { id: 22, name: "Mortise", slug: "mortise" },
+      { id: 23, name: "Deadbolt", slug: "deadbolt" },
     ],
     brands: [{ id: 4, name: "ADE Smart Home", slug: "ade-smart-home" }],
     prices: {
-      price: "20000",
-      regular_price: "20000",
-      sale_price: "20000",
+      price: deadboltCents,
+      regular_price: deadboltCents,
+      sale_price: deadboltCents,
       currency_code: "AUD",
       currency_symbol: "$",
       currency_minor_unit: 2,
@@ -317,14 +323,14 @@ export const localProducts = [
     price_includes_installation: true,
     service_options: [
       {
-        name: "Compact smart lock / small lock body",
-        price: "20000",
-        description: "Standard installation for a compatible compact smart lock or small lock body.",
+        name: "Deadbolt",
+        price: deadboltCents,
+        description: "Standard fitting for a standalone smart deadbolt, usually separate from the door handle.",
       },
       {
-        name: "Full-size smart lock / standard 6068 mortise",
-        price: "35000",
-        description: "Standard installation for a compatible full-size smart lock using a 6068 mortise.",
+        name: "Mortise",
+        price: mortiseCents,
+        description: "Standard fitting for a smart lock with a mortise case recessed into the door edge.",
       },
     ],
     images: [
@@ -346,8 +352,8 @@ export const localProducts = [
     attributes: [
       { id: 1, name: "Service", options: ["Installation only - customer supplies the smart lock"] },
       { id: 2, name: "Service Area", options: ["Adelaide metropolitan area and surrounding service suburbs"] },
-      { id: 3, name: "Compact Lock Installation", options: ["A$200 standard installation"] },
-      { id: 4, name: "Full-Size Lock Installation", options: ["A$350 standard installation with standard 6068 mortise"] },
+      { id: 3, name: "Deadbolt Installation", options: [`A$${INSTALL_ONLY_PRICES.deadbolt} standard installation`] },
+      { id: 4, name: "Mortise Installation", options: [`A$${INSTALL_ONLY_PRICES.mortise} standard installation`] },
       { id: 5, name: "Before Booking", options: ["Exact lock model or product link", "Outside and inside door photos", "Door edge, existing lock and frame photos"] },
       { id: 6, name: "Compatibility", options: ["Confirmed before the appointment"] },
       { id: 7, name: "Not Included", options: ["Smart lock", "Extra parts", "Repairs", "Custom or non-standard work"] },

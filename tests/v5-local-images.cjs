@@ -10,8 +10,13 @@
   const out = 'output/v5-local-images';
   await fs.mkdir(out, { recursive: true });
   const manifest = JSON.parse(await fs.readFile('docs/assets/v5-max-gallery-provenance.json', 'utf8'));
+  const prices = {};
+  vm.runInNewContext(ts.transpileModule(await fs.readFile('src/lib/seoData.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: prices });
   const exports = {};
-  vm.runInNewContext(ts.transpileModule(await fs.readFile('src/lib/localProducts.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports });
+  vm.runInNewContext(ts.transpileModule(await fs.readFile('src/lib/localProducts.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports, require: id => {
+    assert.equal(id, './seoData');
+    return prices;
+  } });
   const product = exports.localProducts.find(p => p.slug === 'lockin-v5-max-smart-lock');
   assert.equal(product.images.length, 18);
   assert.equal(new Set(product.images.map(image => image.alt)).size, 18);

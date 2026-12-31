@@ -32,7 +32,7 @@
           if (query) assert.match(await page.locator('meta[name=robots]').last().getAttribute('content'), /noindex/);
           if (!query) {
             assert.equal(await page.locator('[data-catalogue-section]').first().getAttribute('data-catalogue-section'), 'installation-service');
-            assert.match(await page.locator('[data-installation-listing]').innerText(), /\$200[\s\S]*\$350/);
+            assert.match(await page.locator('[data-installation-listing]').innerText(), /Deadbolt[\s\S]*\$199[\s\S]*Mortise[\s\S]*\$349/i);
             const list = await page.locator('main script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(n => JSON.parse(n.textContent)).find(n => n['@type'] === 'CollectionPage').mainEntity);
             const visibleOrder = await page.locator('[data-catalogue-section] h3 a, [data-catalogue-section] a.motion-card').evaluateAll(nodes => nodes.map(n => new URL(n.href).pathname));
             assert.deepEqual(list.itemListElement.map(n => new URL(n.url).pathname), visibleOrder);
@@ -85,7 +85,7 @@
         assert.equal(await page.getByLabel('Brand', { exact: true }).inputValue(), '');
         await page.locator('[data-installation-listing] h3 a').click();
         await page.waitForURL('**/products/smart-lock-installation-only-service');
-        assert.match(await page.locator('.product-pricing').innerText(), /\$200[\s\S]*\$350/);
+        assert.match(await page.locator('.product-pricing').innerText(), /Deadbolt[\s\S]*\$199[\s\S]*Mortise[\s\S]*\$349/i);
         await page.goBack({ waitUntil: 'networkidle' });
         await page.locator('[data-installation-listing]').waitFor();
         for (const query of ['?brand=in', '?category=missing', '?category=smart-lock&category=security-camera-kits']) {

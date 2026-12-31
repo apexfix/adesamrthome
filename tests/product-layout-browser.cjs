@@ -12,7 +12,7 @@
     ['kaadas-k70-se-smart-lock', 1149, 1499],
     ['dahua-5mp-2-camera-poe-security-kit', 443],
     ['dahua-6mp-smart-dual-light-2-camera-poe-kit', 590],
-    ['smart-lock-installation-only-service', 200, 350],
+    ['smart-lock-installation-only-service', 199, 349],
   ];
   const results = [];
   for (const [engine, type] of [['chromium', chromium], ['webkit', webkit]]) {
@@ -38,7 +38,7 @@
         const schema = await page.locator('main script[type="application/ld+json"]').evaluateAll(ns => ns.map(n => JSON.parse(n.textContent)));
         const item = schema.find(s => s['@type'] === (isService ? 'Service' : 'Product'));
         assert.ok(item);
-        if (isService) assert.deepEqual(item.hasOfferCatalog.itemListElement.map(o => Number(o.price)), [200, 350]);
+        if (isService) assert.deepEqual(item.hasOfferCatalog.itemListElement.map(o => Number(o.price)), [199, 349]);
         else assert.equal(Number(item.offers.price), price);
         const crumbs = schema.find(s => s['@type'] === 'BreadcrumbList');
         assert.equal(new URL(crumbs.itemListElement[1].item).pathname, collectionPath);

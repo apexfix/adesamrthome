@@ -63,7 +63,7 @@ export function HeroCarousel({ products }: { products: Product[] }) {
             <Images size={16} className="text-[#d9b98f]" aria-hidden="true" />
             <span>See our Adelaide installations</span>
           </Link>{" "}
-          <Link href="/smart-lock-installation-only-adelaide" className="hero-install-link">Already have a lock? Installation only from ${INSTALL_ONLY_PRICES.compact}<ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/smart-lock-installation-only-adelaide" className="hero-install-link">Already have a lock? Installation only from ${INSTALL_ONLY_PRICES.deadbolt}<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
     </HeroMediaCarousel>

@@ -1,3 +1,4 @@
+import { INSTALL_ONLY_PRICES } from "@/lib/seoData";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 
@@ -50,7 +51,7 @@ const faqs = [
   {
     question: "How much does smart lock installation cost in Adelaide?",
     answer:
-      "For a compatible customer-supplied lock, standard installation is $200 for a compact smart lock or small lock body and $350 for a full-size smart lock using a standard 6068 mortise. Extra parts, repairs, unusual door preparation or non-standard work are quoted before booking. Supplied-and-installed lock packages start from $599.",
+      `Standard installation of a customer-supplied smart lock costs $${INSTALL_ONLY_PRICES.deadbolt} for a deadbolt or $${INSTALL_ONLY_PRICES.mortise} for a mortise lock. We fit Lockin and all other brands, subject to compatibility. Extra parts, repairs, unusual door preparation or non-standard work are quoted before booking. Supplied-and-installed lock packages start from $599.`,
   },
   {
     question: "What happens if the smart lock battery dies?",

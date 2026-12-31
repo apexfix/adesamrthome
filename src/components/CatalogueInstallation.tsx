@@ -13,7 +13,7 @@ export function CatalogueInstallation({ product }: { product: Product }) {
       </div>}
       <div className="min-w-0">
         <h3 className="text-xl font-bold leading-7 text-white"><Link prefetch={false} href={`/products/${product.slug}`} className="hover:text-[#d9b98f]">{product.name}</Link></h3>
-        <p className="mt-3 text-base leading-7 text-zinc-300">Customer-supplied lock. Door compatibility checked before booking.</p>
+        <p className="mt-3 text-base leading-7 text-zinc-300">Bring your own smart lock. We fit Lockin and all other brands, subject to a door and model check.</p>
         <Link prefetch={false} href={`/products/${product.slug}`} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-[#d9b98f]">View installation service <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </div>
       <dl className={`divide-y divide-zinc-800 ${photo ? "col-span-2 lg:col-span-1" : ""}`}>
