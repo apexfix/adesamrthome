@@ -13,6 +13,15 @@ export interface InstallationProject {
 
 export const installationProjects: InstallationProject[] = [
   {
+    id: 121,
+    title: "Aqara U400 above the original front door handle",
+    suburb: "Adelaide",
+    description: "We fitted a smart deadbolt beside the glass panel and kept the silver lever to operate the latch.",
+    image: "/img/installations/aqara-u400-adelaide/aqara-u400.webp",
+    category: "Aqara U400",
+    storySlug: "aqara-u400-adelaide",
+  },
+  {
     id: 120,
     title: "A peephole in the old pull handle hole",
     suburb: "Adelaide",
